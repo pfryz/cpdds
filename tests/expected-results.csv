@@ -435,8 +435,15 @@ result-7-11,high,,15.6,output/results/result-7-11_threshold-range.csv,high,1,ref
 result-7-12,count,,65,output/results/result-7-12_untrimmed-inspect.csv,count,1,reference run
 result-7-13,at_300,,14.628056577758796,output/results/result-7-12_untrimmed-inspect.csv,at_300,1,reference run
 result-7-13,at_500,,8.227289362110337,output/results/result-7-12_untrimmed-inspect.csv,at_500,1,reference run
-result-7-14,false_max,,21.72147990704672,output/results/result-7-12_untrimmed-inspect.csv,false_max,1,reference run
-result-7-15,above_printed,,4,output/results/result-7-12_untrimmed-inspect.csv,above_printed,1,excludes the two nearest estimates at 302 and 499
+result-7-14,peak_500,,503,output/results/result-7-12_untrimmed-inspect.csv,peak_500,1,strongest detection near 500
+result-7-14,score_500,,21.72147990704672,output/results/result-7-12_untrimmed-inspect.csv,score_500,1,reference run
+result-7-15,peak_300,,302,output/results/result-7-12_untrimmed-inspect.csv,peak_300,1,strongest detection near 300
+result-7-15,false_1,,85,output/results/result-7-12_untrimmed-inspect.csv,false_1,1,first of two largest false positives in time order
+result-7-15,score_1,,21.12221631339353,output/results/result-7-12_untrimmed-inspect.csv,score_1,1,absolute CUSUM at 85
+result-7-15,false_2,,86,output/results/result-7-12_untrimmed-inspect.csv,false_2,1,second of two largest false positives in time order
+result-7-15,score_2,,21.46073153827069,output/results/result-7-12_untrimmed-inspect.csv,score_2,1,absolute CUSUM at 86
+result-7-15,max_true,,1,output/results/result-7-12_untrimmed-inspect.csv,max_true,1,most true changes retained without false positives
+result-7-15,retains_300,,0,output/results/result-7-12_untrimmed-inspect.csv,retains_300,1,any threshold excludes both and retains the change at 300
 result-3-01,sample_size,10000,,,,,"cited study; published value checked, no local estimate"
 result-4-08,neurons,60000,,,,,"cited study; published value checked, no local estimate"
 result-6-02,lower_percent,4,,,,,"cited study; published value checked, no local estimate"
