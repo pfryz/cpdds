@@ -22,5 +22,5 @@ x <- mu + rnorm(length(mu))
 fits <- map(c(100, 50, 25), function(h) known_variance_mosum(x, h))
 plots <- c(list(signal_panel(x, mu)), map(fits, mosum_panel, limits = c(0, 7)))
 fig <- wrap_plots(plots, ncol = 2)
-ggsave(here("output", "figures", "fig-3-11_mosum-scale.pdf"),
-       fig, width = 4.6063, height = 4.6062, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-11_mosum-scale.pdf"),
+          fig, width = 4.6063, height = 4.6062)

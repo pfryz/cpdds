@@ -27,10 +27,11 @@ stopifnot(isTRUE(all.equal(sum(abs(diff(step))), sum(abs(diff(stairs))))),
 panel <- function(fit) {
   d <- tibble(time = seq_along(x), x, fit)
   ggplot(d, aes(time, x)) + geom_line(linewidth = 0.35) +
+    scale_y_continuous(labels = book_ticks) +
     geom_segment(aes(x = time - 0.5, xend = time + 0.5, y = fit, yend = fit),
                  colour = "red", linewidth = 0.55) +
     labs(x = "Time", y = NULL) + theme_book(8, minor_grid = FALSE)
 }
 fig <- panel(step) + panel(stairs)
-ggsave(here("output", "figures", "fig-3-14_l1-selection.pdf"),
-       fig, width = 4.6063, height = 3.0708, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-14_l1-selection.pdf"),
+          fig, width = 4.6063, height = 3.0708)

@@ -28,8 +28,8 @@ fits <- function(design) {
 easy <- fits("sdll_easy")
 difficult <- fits("sdll_difficult")
 fig <- wrap_plots(c(easy$plots, difficult$plots), ncol = 2)
-ggsave(here("output", "figures", "fig-3-17_sdll-teeth.pdf"),
-       fig, width = 4.6063, height = 4.4681, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-17_sdll-teeth.pdf"),
+          fig, width = 4.6063, height = 4.4681)
 counts <- tibble(design = c("easy", "difficult"),
                  selected = c(easy$selected, difficult$selected),
                  shortfall = c(easy$shortfall, difficult$shortfall))

@@ -37,8 +37,9 @@ while (nrow(active) > 0) {
   contains <- active$start <= winner$tau & winner$tau < active$end
   active$discard <- contains & seq_len(nrow(active)) != 1L
   p <- ggplot(active, aes(x = start, xend = end, y = value, yend = value)) +
-    geom_segment(aes(colour = discard), linewidth = 0.3) +
-    scale_colour_manual(values = c("black", "grey85"), guide = "none") +
+    geom_segment(aes(colour = discard, linetype = discard), linewidth = 0.3) +
+    scale_linetype_manual(values = c(1, 2), guide = "none") +
+    scale_colour_manual(values = c("black", "#858585"), guide = "none") +
     geom_point(data = winner, aes(tau, value), inherit.aes = FALSE,
                shape = 4, size = 1.5) +
     geom_vline(xintercept = winner$tau, colour = "red", linewidth = 0.35) +
@@ -49,8 +50,8 @@ while (nrow(active) > 0) {
   active <- active[!contains, ]
 }
 fig <- wrap_plots(panels, ncol = 1)
-ggsave(here("output", "figures", "fig-3-08_wbs-intervals.pdf"),
-       fig, width = 3.4547, height = 4.6061, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-08_wbs-intervals.pdf"),
+          fig, width = 3.4547, height = 4.6061)
 changes <- list_rbind(selected) |> select(start, end, tau, value)
 write_csv(changes, here("output", "results", "result-3-08_wbs-count.csv"))
 print(changes)

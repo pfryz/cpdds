@@ -17,5 +17,5 @@ source(here("R", "well_log.R"))
 
 x <- clean_well_log()
 fig <- well_log_plot(x, points = FALSE)
-ggsave(here("output", "figures", "fig-3-18_cleaned-well-log.pdf"),
-       fig, width = 4.6063, height = 2.9960, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-18_cleaned-well-log.pdf"),
+          fig, width = 4.6063, height = 2.9960)

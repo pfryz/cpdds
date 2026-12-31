@@ -37,17 +37,25 @@ large <- model.ic(sol.wbs(x, M = 100000))$cpts
 wbs <- sort(head(path$solution.path, 13))
 optimal <- cpts(cpt.mean(x, method = "SegNeigh", penalty = "None", Q = 14))
 compare <- function(a, b) {
+  # Opposite ends distinguish even the adjacent splits at 2547 and 2548.
+  first <- setdiff(a, b)
+  other <- setdiff(b, a)
+  blue <- "#1677AB"
   well_log_plot(x) +
-    geom_vline(xintercept = setdiff(a, b), colour = "darkgreen", linetype = 2,
-               linewidth = 0.35) +
-    geom_vline(xintercept = setdiff(b, a), colour = "lightblue", linetype = 2,
-               linewidth = 0.35) +
     geom_vline(xintercept = intersect(a, b), colour = "red", linetype = 2,
-               linewidth = 0.35)
+               linewidth = 0.35) +
+    geom_vline(xintercept = first, colour = "darkgreen", linetype = 2,
+               linewidth = 0.45) +
+    geom_vline(xintercept = other, colour = blue, linetype = "dotted",
+               linewidth = 0.5) +
+    annotate("point", x = first, y = max(x), shape = 25, size = 1.35,
+             colour = "darkgreen", fill = "darkgreen", stroke = 0.2) +
+    annotate("point", x = other, y = min(x), shape = 24, size = 0.84,
+             colour = blue, fill = blue, stroke = 0.12)
 }
 fig <- compare(ordinary, large) / compare(wbs, optimal)
-ggsave(here("output", "figures", "fig-3-25_well-log-wbs.pdf"),
-       fig, width = 4.6063, height = 3.8385, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-25_well-log-wbs.pdf"),
+          fig, width = 4.6063, height = 3.8385)
 selection <- tibble(method = c("sSIC", "threshold", "SDLL"),
                     changes = c(length(ordinary),
                       length(model.thresh(path)$cpts),

@@ -21,13 +21,16 @@ source(here("R", "well_log.R"))
 d <- well_log_residuals()
 theme <- theme_book(7, minor_grid = FALSE)
 series <- ggplot(d, aes(time, x)) +
-  geom_point(aes(colour = keep), size = 0.35) +
+  geom_point(aes(colour = keep, shape = keep), size = 0.45) +
+  scale_shape_manual(values = c(4, 16), guide = "none") +
   scale_colour_manual(values = c("red", "black"), guide = "none") +
-  geom_line(aes(y = local_median), colour = "lightblue", linewidth = 0.4) +
+  geom_line(aes(y = local_median), colour = "#1677AB", linewidth = 0.4) +
   labs(x = "Time", y = "Response") + theme
 clean <- d[d$keep, ]
 qq <- function(data) {
   ggplot(data, aes(sample = residual)) + stat_qq(size = 0.35) +
+    scale_y_continuous(labels = book_ticks) +
+    scale_x_continuous(labels = book_ticks) +
     labs(x = "Theoretical Quantiles", y = "Sample Quantiles") + theme
 }
 acf_fit <- acf(clean$residual, plot = FALSE)
@@ -40,8 +43,8 @@ correlation <- ggplot(lags, aes(lag, acf)) +
   labs(x = "Lag", y = "ACF") + theme
 clean_qq <- qq(clean) + stat_qq_line(colour = "red")
 fig <- (series | qq(d)) / (clean_qq | correlation)
-ggsave(here("output", "figures", "fig-3-23_well-log-diagnostics.pdf"),
-       fig, width = 4.6063, height = 3.8385, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-23_well-log-diagnostics.pdf"),
+          fig, width = 4.6063, height = 3.8385)
 lag_one <- lags[lags$lag == 1, ]
 write_csv(lag_one,
           here("output", "results", "result-3-45_serial-correlation.csv"))
