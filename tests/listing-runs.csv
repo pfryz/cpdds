@@ -1,0 +1,67 @@
+id,status,context,error,warnings
+listing-1-01,ran,chapter environment,NA,
+listing-2-01,ran,chapter environment,NA,
+listing-2-02,ran,chapter environment,NA,
+listing-3-01,ran,Figure 3.3 input,NA,"SegNeigh is computationally slow, use PELT instead | The number of segments identified is Q, it is advised to increase Q to make sure changepoints have not been missed."
+listing-3-02,ran,chapter environment,NA,
+listing-3-03,ran,chapter environment,NA,
+listing-3-04,ran,chapter environment,NA,
+listing-3-05,ran,chapter environment,NA,
+listing-3-06,ran,chapter environment,NA,
+listing-3-07,ran,chapter environment,NA,
+listing-3-08,ran,chapter environment,NA,
+listing-3-09,ran,chapter environment,NA,
+listing-3-10,ran,chapter environment,NA,
+listing-3-11,ran,chapter environment,NA,
+listing-3-12,ran,chapter environment,NA,
+listing-3-13,ran,chapter environment,NA,
+listing-3-14,ran,chapter environment,NA,
+listing-3-15,ran,chapter environment,NA,
+listing-3-16,ran,chapter environment,NA,
+listing-3-17,ran,chapter environment,NA,
+listing-3-18,ran,console commands between printed prompts,NA,
+listing-3-19,ran,console commands between printed prompts,NA,"SegNeigh is computationally slow, use PELT instead | The number of segments identified is Q, it is advised to increase Q to make sure changepoints have not been missed."
+listing-3-20,ran,chapter environment,NA,
+listing-3-21,ran,chapter environment,NA,
+listing-3-22,ran,chapter environment,NA,
+listing-3-23,ran,chapter environment,NA,
+listing-3-24,ran,chapter environment,NA,
+listing-3-25,ran,console commands between printed prompts,NA,
+listing-3-26,ran,console commands between printed prompts,NA,
+listing-3-27,ran,chapter environment,NA,
+listing-3-28,ran,chapter environment,NA,
+listing-3-29,ran,chapter environment,NA,
+listing-3-30,ran,chapter environment,NA,
+listing-3-31,ran,chapter environment,NA,
+listing-3-32,ran,chapter environment,NA,"SegNeigh is computationally slow, use PELT instead | The number of segments identified is Q, it is advised to increase Q to make sure changepoints have not been missed."
+listing-3-33,ran,chapter environment,NA,
+listing-3-34,ran,chapter environment,NA,
+listing-3-35,ran,chapter environment,NA,
+listing-3-36,ran,chapter environment,NA,
+listing-3-37,ran,chapter environment,NA,
+listing-3-38,ran,chapter environment,NA,
+listing-4-01,ran,"cleaned well log, raw series and residual RMS from Chapter 3",NA,"
+Automatic parameters estimation employed.
+The choice of penalties for DeCAFS is important - where possible investigate the returned segmentation.
+For more details about initial parameters estimation, please see help('estimateParameters').
+If unsure of which model is the most suited for a given sequence, run guidedModelSelection().
+
+To silence this warning when using DeCAFS, run DeCAFS with argument: warningMessage = FALSE."
+listing-4-02,ran,chapter environment,NA,
+listing-4-03,ran,chapter environment,NA,
+listing-4-04,ran,chapter environment,NA,
+listing-4-05,ran,chapter environment,NA,
+listing-4-06,ran,chapter environment,NA,
+listing-4-07,ran,chapter environment,NA,
+listing-4-08,ran,chapter environment,NA,
+listing-4-09,ran,chapter environment,NA,Full search path terminated early since maximum number of iterations (10) reached. Rerun with larger 'max_iter' parameter for full path.
+listing-4-10,ran,chapter environment,NA,Full search path terminated early since maximum number of iterations (10) reached. Rerun with larger 'max_iter' parameter for full path.
+listing-4-11,ran,chapter environment,NA,
+listing-4-12,ran,chapter environment,NA,
+listing-4-13,ran,chapter environment,NA,
+listing-4-14,ran,chapter environment,NA,
+listing-5-01,ran,chapter environment,NA,
+listing-5-02,ran,chapter environment,NA,
+listing-5-03,ran,chapter environment,NA,
+listing-5-04,ran,chapter environment,NA,
+listing-6-01,ran,chapter environment,NA,

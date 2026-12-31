@@ -1,0 +1,471 @@
+id,quantity,cited_value,reproduced_value,output,column,row,comparison
+result-1-01,last_year_before,,1898,output/results/result-1-01_nile-year.csv,last_year_before,1,estimated split
+result-1-01,first_year_after,,1899,output/results/result-1-01_nile-year.csv,first_year_after,1,first year of next regime
+result-1-02,interval_count,,4,output/results/result-1-02_trend-intervals.csv,nrow,1,count
+result-1-03,distinct_activities,,6,output/results/result-1-03_har-activities.csv,distinct_activities,1,count
+result-2-01,sample_size_ratio,,4,output/results/result-2-01_sample-size.csv,sample_size_ratio,1,theoretical scaling
+result-2-02,bound,,0.26456313034958134,output/results/result-2-02_power-bound.csv,bound,1,power bound at book jump 0.2 (qualitatively hard)
+result-2-03,bound,,0.9943444410030189,output/results/result-2-02_power-bound.csv,bound,2,power bound at book jump 0.4 (qualitatively easy)
+result-2-04,error_ratio,,4,output/results/result-2-04_jump-location-scaling.csv,error_ratio,1,theoretical scaling
+result-2-05,power,,0.4938027751715965,output/results/result-2-05_detection-power.csv,power,1,approximately
+result-2-06,power,,0.9695559433779329,output/results/result-2-05_detection-power.csv,power,2,simulated power
+result-2-07,power,,0.9890218573830482,output/results/result-2-05_detection-power.csv,power,3,simulated power
+result-2-08,relative_bias,,0.6245434598202666,output/results/result-2-08_jump-bias.csv,relative_bias,1,rounded proportion
+result-2-09,relative_bias,,0.0739596319056417,output/results/result-2-08_jump-bias.csv,relative_bias,2,rounded proportion
+result-2-10,relative_bias,,0.05709887963800364,output/results/result-2-08_jump-bias.csv,relative_bias,3,rounded proportion
+result-2-11,points,,72,output/results/result-2-11_grid-size.csv,points,1,exact count
+result-2-12,threshold,,20.837095481612003,output/results/result-2-12_bonferroni.csv,threshold,1,one decimal place
+result-2-13,threshold,,11.50405720185134,output/results/result-2-12_bonferroni.csv,threshold,2,one decimal place
+result-2-14,threshold,,11.377097882553818,output/results/result-2-14_monte-carlo.csv,threshold,1,one decimal place
+result-2-15,threshold,,10.371971065545432,output/results/result-2-14_monte-carlo.csv,threshold,2,one decimal place
+result-2-16,rejection_rate,,0.0555,output/results/result-2-16_gaussian-calibration.csv,rejection_rate,1,one decimal percentage point
+result-2-17,rejection_rate,,0.095,output/results/result-2-16_gaussian-calibration.csv,rejection_rate,2,one decimal percentage point
+result-2-18,rejection_rate,,0.107,output/results/result-2-16_gaussian-calibration.csv,rejection_rate,3,one decimal percentage point
+result-2-19,rejection_rate,,0.053,output/results/result-2-19_permutation-size.csv,rejection_rate,1,one decimal percentage point
+result-2-20,rejection_rate,,0.049,output/results/result-2-19_permutation-size.csv,rejection_rate,2,one decimal percentage point
+result-2-21,rejection_rate,,0.0425,output/results/result-2-19_permutation-size.csv,rejection_rate,3,one decimal percentage point
+result-2-22,standard_error,,0.004873397172404482,output/results/result-2-22_mc-error.csv,standard_error,1,about half a percentage point
+result-2-23,power,,0.478,output/results/result-2-23_poisson-power.csv,power,1,simulated proportion
+result-2-24,power,,0.295,output/results/result-2-23_poisson-power.csv,power,2,simulated proportion
+result-2-25,proportion,,0.494,output/results/result-2-25_minimum-length-proportion.csv,proportion,1,approximate proportion
+result-2-26,threshold,,16.540041563553302,output/results/result-2-26_minimum-length-thresholds.csv,threshold,1,one decimal place
+result-2-27,threshold,,13.706169861569254,output/results/result-2-26_minimum-length-thresholds.csv,threshold,2,one decimal place
+result-2-28,tau,,500,output/results/result-2-28_noiseless-slope.csv,tau,1,maximising split
+result-2-29,power,,0.683,output/results/result-2-29_ar-crossover.csv,power,29,"at book reference rho 0.7, AR; divergence is described visually"
+result-2-29,mae_all,,2.921,output/results/result-2-29_ar-crossover.csv,mae_all,29,"at book reference rho 0.7, AR; divergence is described visually"
+result-2-29,mae_joint,,1.613861386138614,output/results/result-2-29_ar-crossover.csv,mae_joint,29,"at book reference rho 0.7, AR; divergence is described visually"
+result-2-29,power,,0.6655,output/results/result-2-29_ar-crossover.csv,power,30,"at book reference rho 0.7, CUSUM; divergence is described visually"
+result-2-29,mae_all,,3.8585,output/results/result-2-29_ar-crossover.csv,mae_all,30,"at book reference rho 0.7, CUSUM; divergence is described visually"
+result-2-29,mae_joint,,2.3902640264026402,output/results/result-2-29_ar-crossover.csv,mae_joint,30,"at book reference rho 0.7, CUSUM; divergence is described visually"
+result-3-02,changes,,4,output/results/result-3-02_crops-endpoints.csv,changes,1,reference run
+result-3-03,changes,,0,output/results/result-3-02_crops-endpoints.csv,changes,2,reference run
+result-3-04,changes,,2,output/results/result-3-02_crops-endpoints.csv,changes,3,reference run
+result-3-05,tau,,100,output/results/result-3-05_cusum-global.csv,tau,1,location
+result-3-06,tau,,32,output/results/result-3-06_cusum-missed.csv,tau,1,approximate location
+result-3-07,tau,,100,output/results/result-3-07_localised-cusum.csv,tau,1,approximate location
+result-3-08,nrow,,2,output/results/result-3-08_wbs-count.csv,nrow,1,reference run
+result-3-09,book_c0,,2,output/results/result-3-09_wbs-calibrations.csv,book_c0,1,squared threshold constant
+result-3-09,book_c0,,3.3800000000000003,output/results/result-3-09_wbs-calibrations.csv,book_c0,2,squared threshold constant
+result-3-10,fold_reduction,,100,output/results/result-3-10_wbs-budget.csv,fold_reduction,1,reference run
+result-3-11,fold_reduction,,10,output/results/result-3-10_wbs-budget.csv,fold_reduction,2,reference run
+result-3-12,first_pass,,2,output/results/result-3-12_tguh-example.csv,first_pass,1,reference run
+result-3-12,second_pass,,1,output/results/result-3-12_tguh-example.csv,second_pass,1,reference run
+result-3-12,final_split,,4,output/results/result-3-12_tguh-example.csv,final_split,1,reference run
+result-3-13,tau,,200,output/results/result-3-13_mosum-single.csv,tau,1,reference run
+result-3-14,tau,,233,output/results/result-3-14_merged-location.csv,tau,1,approximately midway between two true changes
+result-3-15,regions,,1,output/results/result-3-15_mosum-two.csv,regions,1,reference run
+result-3-16,tau,,81,output/results/result-3-16_mosum-peaks.csv,tau,1,visual peak near true change
+result-3-16,tau,,93,output/results/result-3-16_mosum-peaks.csv,tau,2,visual peak near true change
+result-3-16,tau,,120,output/results/result-3-16_mosum-peaks.csv,tau,3,visual peak near true change
+result-3-17,b,,81,output/results/result-3-17_isolate-location.csv,b,1,reference run
+result-3-17,value,,5.3364544849583915,output/results/result-3-17_isolate-location.csv,value,1,contrast compared with published 5% calibration
+result-3-18,variance,,0.9409567294155062,output/results/result-3-18_mad-gaussian.csv,variance,1,reference run
+result-3-19,mad_l,,0.6414737221052547,output/results/result-3-19_mad-laplace.csv,mad_l,1,reference run
+result-3-20,residual_var,,1.1364291146426435,output/results/result-3-19_mad-laplace.csv,residual_var,1,reference run
+result-3-21,multiplier,,1.482602218505602,output/results/result-3-21_normal-mad.csv,multiplier,1,reference run
+result-3-22,changes,,2,output/results/result-3-22_laplace-realisation.csv,changes,1,reference run
+result-3-23,gaussian,,93,output/results/result-3-23_variance-detection.csv,gaussian,1,reference run
+result-3-24,laplace,,29,output/results/result-3-23_variance-detection.csv,laplace,1,reference run
+result-3-25,correct,,63,output/results/result-3-25_oracle-detection.csv,correct,1,reference run
+result-3-26,mad,,4.81,output/results/result-3-26_mean-count.csv,mad,1,approximate mean
+result-3-27,oracle,,2.87,output/results/result-3-26_mean-count.csv,oracle,1,approximate mean
+result-3-28,identical,,84,output/results/result-3-28_residual-variance.csv,identical,1,reference run
+result-3-29,selected,,2,output/results/result-3-29_multiscale-counts.csv,selected,1,reference run
+result-3-30,shortfall,,1,output/results/result-3-29_multiscale-counts.csv,shortfall,2,reference run
+result-3-31,selected,,9,output/results/result-3-31_teeth-counts.csv,selected,1,reference run
+result-3-32,shortfall,,2,output/results/result-3-31_teeth-counts.csv,shortfall,2,reference run
+result-3-33,PELT_well_log,,21.39999999999719,output/results/result-3-33_package-timings.csv,mean_ms,1,elapsed milliseconds vary by hardware and run
+result-3-33,CROPS_well_log,,574.8000000000025,output/results/result-3-33_package-timings.csv,mean_ms,2,elapsed milliseconds vary by hardware and run
+result-3-33,MOSUM1_well_log,,0.700000000000367,output/results/result-3-33_package-timings.csv,mean_ms,3,elapsed milliseconds vary by hardware and run
+result-3-33,MOSUM2_well_log,,0.6000000000021544,output/results/result-3-33_package-timings.csv,mean_ms,4,elapsed milliseconds vary by hardware and run
+result-3-33,WBS_well_log,,20.800000000000818,output/results/result-3-33_package-timings.csv,mean_ms,5,elapsed milliseconds vary by hardware and run
+result-3-33,WBS2_well_log,,1375.3000000000006,output/results/result-3-33_package-timings.csv,mean_ms,6,elapsed milliseconds vary by hardware and run
+result-3-33,NOT_well_log,,26.300000000004076,output/results/result-3-33_package-timings.csv,mean_ms,7,elapsed milliseconds vary by hardware and run
+result-3-33,TGUH_well_log,,64.30000000000243,output/results/result-3-33_package-timings.csv,mean_ms,8,elapsed milliseconds vary by hardware and run
+result-3-33,sSIC_well_log,,26.30000000000292,output/results/result-3-33_package-timings.csv,mean_ms,9,elapsed milliseconds vary by hardware and run
+result-3-33,thresholding_well_log,,0.20000000000095497,output/results/result-3-33_package-timings.csv,mean_ms,10,elapsed milliseconds vary by hardware and run
+result-3-33,SDLL_well_log,,0.49999999999910116,output/results/result-3-33_package-timings.csv,mean_ms,11,elapsed milliseconds vary by hardware and run
+result-3-33,PELT_null,,130.19999999999996,output/results/result-3-33_package-timings.csv,mean_ms,12,elapsed milliseconds vary by hardware and run
+result-3-33,CROPS_null,,276.7,output/results/result-3-33_package-timings.csv,mean_ms,13,elapsed milliseconds vary by hardware and run
+result-3-33,MOSUM1_null,,0.6999999999997009,output/results/result-3-33_package-timings.csv,mean_ms,14,elapsed milliseconds vary by hardware and run
+result-3-33,MOSUM2_null,,0.3999999999972026,output/results/result-3-33_package-timings.csv,mean_ms,15,elapsed milliseconds vary by hardware and run
+result-3-33,WBS_null,,51.20000000000022,output/results/result-3-33_package-timings.csv,mean_ms,16,elapsed milliseconds vary by hardware and run
+result-3-33,WBS2_null,,3947.1000000000013,output/results/result-3-33_package-timings.csv,mean_ms,17,elapsed milliseconds vary by hardware and run
+result-3-33,NOT_null,,52.59999999999465,output/results/result-3-33_package-timings.csv,mean_ms,18,elapsed milliseconds vary by hardware and run
+result-3-33,TGUH_null,,143.4999999999988,output/results/result-3-33_package-timings.csv,mean_ms,19,elapsed milliseconds vary by hardware and run
+result-3-33,sSIC_null,,25.900000000000567,output/results/result-3-33_package-timings.csv,mean_ms,20,elapsed milliseconds vary by hardware and run
+result-3-33,thresholding_null,,0.2999999999985903,output/results/result-3-33_package-timings.csv,mean_ms,21,elapsed milliseconds vary by hardware and run
+result-3-33,SDLL_null,,0.39999999999853486,output/results/result-3-33_package-timings.csv,mean_ms,22,elapsed milliseconds vary by hardware and run
+result-3-33,PELT_frequent,,49.70000000000301,output/results/result-3-33_package-timings.csv,mean_ms,23,elapsed milliseconds vary by hardware and run
+result-3-33,CROPS_frequent,,12585.700000000004,output/results/result-3-33_package-timings.csv,mean_ms,24,elapsed milliseconds vary by hardware and run
+result-3-33,MOSUM1_frequent,,0.9000000000000341,output/results/result-3-33_package-timings.csv,mean_ms,25,elapsed milliseconds vary by hardware and run
+result-3-33,MOSUM2_frequent,,0.7000000000019213,output/results/result-3-33_package-timings.csv,mean_ms,26,elapsed milliseconds vary by hardware and run
+result-3-33,WBS_frequent,,50.799999999998846,output/results/result-3-33_package-timings.csv,mean_ms,27,elapsed milliseconds vary by hardware and run
+result-3-33,WBS2_frequent,,3616.300000000001,output/results/result-3-33_package-timings.csv,mean_ms,28,elapsed milliseconds vary by hardware and run
+result-3-33,NOT_frequent,,52.000000000003865,output/results/result-3-33_package-timings.csv,mean_ms,29,elapsed milliseconds vary by hardware and run
+result-3-33,TGUH_frequent,,129.1000000000036,output/results/result-3-33_package-timings.csv,mean_ms,30,elapsed milliseconds vary by hardware and run
+result-3-33,sSIC_frequent,,23.999999999999133,output/results/result-3-33_package-timings.csv,mean_ms,31,elapsed milliseconds vary by hardware and run
+result-3-33,thresholding_frequent,,1.6999999999967486,output/results/result-3-33_package-timings.csv,mean_ms,32,elapsed milliseconds vary by hardware and run
+result-3-33,SDLL_frequent,,2.4000000000011568,output/results/result-3-33_package-timings.csv,mean_ms,33,elapsed milliseconds vary by hardware and run
+result-3-34,tau,,1045,output/results/result-3-34_wbs-top-ten.csv,tau,1,reference run
+result-3-34,tau,,1485,output/results/result-3-34_wbs-top-ten.csv,tau,2,reference run
+result-3-34,tau,,1644,output/results/result-3-34_wbs-top-ten.csv,tau,3,reference run
+result-3-34,tau,,1823,output/results/result-3-34_wbs-top-ten.csv,tau,4,reference run
+result-3-34,tau,,2004,output/results/result-3-34_wbs-top-ten.csv,tau,5,reference run
+result-3-34,tau,,2365,output/results/result-3-34_wbs-top-ten.csv,tau,6,reference run
+result-3-34,tau,,2425,output/results/result-3-34_wbs-top-ten.csv,tau,7,reference run
+result-3-34,tau,,2487,output/results/result-3-34_wbs-top-ten.csv,tau,8,reference run
+result-3-34,tau,,2548,output/results/result-3-34_wbs-top-ten.csv,tau,9,reference run
+result-3-34,tau,,2724,output/results/result-3-34_wbs-top-ten.csv,tau,10,reference run
+result-3-35,tau,,1045,output/results/result-3-35_optimal-top-ten.csv,tau,1,reference run
+result-3-35,tau,,1485,output/results/result-3-35_optimal-top-ten.csv,tau,2,reference run
+result-3-35,tau,,1644,output/results/result-3-35_optimal-top-ten.csv,tau,3,reference run
+result-3-35,tau,,1823,output/results/result-3-35_optimal-top-ten.csv,tau,4,reference run
+result-3-35,tau,,2004,output/results/result-3-35_optimal-top-ten.csv,tau,5,reference run
+result-3-35,tau,,2365,output/results/result-3-35_optimal-top-ten.csv,tau,6,reference run
+result-3-35,tau,,2425,output/results/result-3-35_optimal-top-ten.csv,tau,7,reference run
+result-3-35,tau,,2487,output/results/result-3-35_optimal-top-ten.csv,tau,8,reference run
+result-3-35,tau,,2547,output/results/result-3-35_optimal-top-ten.csv,tau,9,reference run
+result-3-35,tau,,2724,output/results/result-3-35_optimal-top-ten.csv,tau,10,reference run
+result-3-36,spurious,,9,output/results/result-3-36_spurious-detections.csv,spurious,1,reference run
+result-3-37,systematic,,28,output/results/result-3-37_wbs-frequency.csv,systematic,1,reference run
+result-3-38,random_mean,,28.411000000000005,output/results/result-3-37_wbs-frequency.csv,random_mean,1,reference run
+result-3-39,nrow,,21,output/results/result-3-39_crops-segmentations.csv,nrow,1,reference run
+result-3-40,tau_1,,50,output/results/result-3-39_crops-segmentations.csv,tau_1,1,reference run
+result-3-40,tau_2,,304,output/results/result-3-39_crops-segmentations.csv,tau_2,1,reference run
+result-3-40,tau_3,,424,output/results/result-3-39_crops-segmentations.csv,tau_3,1,reference run
+result-3-40,tau_4,,555,output/results/result-3-39_crops-segmentations.csv,tau_4,1,reference run
+result-3-40,tau_1,,50,output/results/result-3-39_crops-segmentations.csv,tau_1,2,reference run
+result-3-40,tau_2,,304,output/results/result-3-39_crops-segmentations.csv,tau_2,2,reference run
+result-3-40,tau_3,,424,output/results/result-3-39_crops-segmentations.csv,tau_3,2,reference run
+result-3-40,tau_4,,555,output/results/result-3-39_crops-segmentations.csv,tau_4,2,reference run
+result-3-40,tau_1,,50,output/results/result-3-39_crops-segmentations.csv,tau_1,9,reference run
+result-3-40,tau_2,,304,output/results/result-3-39_crops-segmentations.csv,tau_2,9,reference run
+result-3-40,tau_3,,424,output/results/result-3-39_crops-segmentations.csv,tau_3,9,reference run
+result-3-40,tau_4,,555,output/results/result-3-39_crops-segmentations.csv,tau_4,9,reference run
+result-3-40,tau_1,,50,output/results/result-3-39_crops-segmentations.csv,tau_1,10,reference run
+result-3-40,tau_2,,304,output/results/result-3-39_crops-segmentations.csv,tau_2,10,reference run
+result-3-40,tau_3,,424,output/results/result-3-39_crops-segmentations.csv,tau_3,10,reference run
+result-3-40,tau_4,,693,output/results/result-3-39_crops-segmentations.csv,tau_4,10,reference run
+result-3-40,tau_1,,50,output/results/result-3-39_crops-segmentations.csv,tau_1,11,reference run
+result-3-40,tau_2,,304,output/results/result-3-39_crops-segmentations.csv,tau_2,11,reference run
+result-3-40,tau_3,,424,output/results/result-3-39_crops-segmentations.csv,tau_3,11,reference run
+result-3-40,tau_4,,693,output/results/result-3-39_crops-segmentations.csv,tau_4,11,reference run
+result-3-40,tau_1,,50,output/results/result-3-39_crops-segmentations.csv,tau_1,12,reference run
+result-3-40,tau_2,,304,output/results/result-3-39_crops-segmentations.csv,tau_2,12,reference run
+result-3-40,tau_3,,424,output/results/result-3-39_crops-segmentations.csv,tau_3,12,reference run
+result-3-40,tau_4,,693,output/results/result-3-39_crops-segmentations.csv,tau_4,12,reference run
+result-3-40,tau_1,,555,output/results/result-3-39_crops-segmentations.csv,tau_1,13,reference run
+result-3-40,tau_2,,693,output/results/result-3-39_crops-segmentations.csv,tau_2,13,reference run
+result-3-40,tau_3,,764,output/results/result-3-39_crops-segmentations.csv,tau_3,13,reference run
+result-3-40,tau_4,,1009,output/results/result-3-39_crops-segmentations.csv,tau_4,13,reference run
+result-3-40,tau_1,,555,output/results/result-3-39_crops-segmentations.csv,tau_1,14,reference run
+result-3-40,tau_2,,693,output/results/result-3-39_crops-segmentations.csv,tau_2,14,reference run
+result-3-40,tau_3,,764,output/results/result-3-39_crops-segmentations.csv,tau_3,14,reference run
+result-3-40,tau_4,,1009,output/results/result-3-39_crops-segmentations.csv,tau_4,14,reference run
+result-3-40,tau_1,,555,output/results/result-3-39_crops-segmentations.csv,tau_1,15,reference run
+result-3-40,tau_2,,693,output/results/result-3-39_crops-segmentations.csv,tau_2,15,reference run
+result-3-40,tau_3,,764,output/results/result-3-39_crops-segmentations.csv,tau_3,15,reference run
+result-3-40,tau_4,,1009,output/results/result-3-39_crops-segmentations.csv,tau_4,15,reference run
+result-3-40,tau_1,,304,output/results/result-3-39_crops-segmentations.csv,tau_1,16,reference run
+result-3-40,tau_2,,424,output/results/result-3-39_crops-segmentations.csv,tau_2,16,reference run
+result-3-40,tau_3,,1009,output/results/result-3-39_crops-segmentations.csv,tau_3,16,reference run
+result-3-40,tau_4,,1045,output/results/result-3-39_crops-segmentations.csv,tau_4,16,reference run
+result-3-40,tau_1,,555,output/results/result-3-39_crops-segmentations.csv,tau_1,17,reference run
+result-3-40,tau_2,,1009,output/results/result-3-39_crops-segmentations.csv,tau_2,17,reference run
+result-3-40,tau_3,,1045,output/results/result-3-39_crops-segmentations.csv,tau_3,17,reference run
+result-3-40,tau_4,,1332,output/results/result-3-39_crops-segmentations.csv,tau_4,17,reference run
+result-3-40,tau_1,,1009,output/results/result-3-39_crops-segmentations.csv,tau_1,18,reference run
+result-3-40,tau_2,,1045,output/results/result-3-39_crops-segmentations.csv,tau_2,18,reference run
+result-3-40,tau_3,,1332,output/results/result-3-39_crops-segmentations.csv,tau_3,18,reference run
+result-3-40,tau_4,,1485,output/results/result-3-39_crops-segmentations.csv,tau_4,18,reference run
+result-3-41,present,,1,output/results/result-3-41_crops-membership.csv,present,1,membership of split 555
+result-3-41,present,,1,output/results/result-3-41_crops-membership.csv,present,2,membership of split 555
+result-3-41,present,,1,output/results/result-3-41_crops-membership.csv,present,3,membership of split 555
+result-3-41,present,,1,output/results/result-3-41_crops-membership.csv,present,4,membership of split 555
+result-3-41,present,,1,output/results/result-3-41_crops-membership.csv,present,5,membership of split 555
+result-3-41,present,,1,output/results/result-3-41_crops-membership.csv,present,6,membership of split 555
+result-3-41,present,,1,output/results/result-3-41_crops-membership.csv,present,7,membership of split 555
+result-3-41,present,,1,output/results/result-3-41_crops-membership.csv,present,8,membership of split 555
+result-3-41,present,,1,output/results/result-3-41_crops-membership.csv,present,9,membership of split 555
+result-3-41,present,,0,output/results/result-3-41_crops-membership.csv,present,10,membership of split 555
+result-3-41,present,,0,output/results/result-3-41_crops-membership.csv,present,11,membership of split 555
+result-3-41,present,,0,output/results/result-3-41_crops-membership.csv,present,12,membership of split 555
+result-3-41,present,,1,output/results/result-3-41_crops-membership.csv,present,13,membership of split 555
+result-3-41,present,,1,output/results/result-3-41_crops-membership.csv,present,14,membership of split 555
+result-3-41,present,,1,output/results/result-3-41_crops-membership.csv,present,15,membership of split 555
+result-3-41,present,,0,output/results/result-3-41_crops-membership.csv,present,16,membership of split 555
+result-3-41,present,,1,output/results/result-3-41_crops-membership.csv,present,17,membership of split 555
+result-3-41,present,,0,output/results/result-3-41_crops-membership.csv,present,18,membership of split 555
+result-3-41,present,,0,output/results/result-3-41_crops-membership.csv,present,19,membership of split 555
+result-3-41,present,,0,output/results/result-3-41_crops-membership.csv,present,20,membership of split 555
+result-3-41,present,,0,output/results/result-3-41_crops-membership.csv,present,21,membership of split 555
+result-3-42,rank,,13,output/results/result-3-42_wbs-order.csv,rank,1,reference run
+result-3-42,rank,,17,output/results/result-3-42_wbs-order.csv,rank,2,reference run
+result-3-42,rank,,43,output/results/result-3-42_wbs-order.csv,rank,3,reference run
+result-3-43,count,,0,output/results/result-3-43_teeth-models.csv,count,1,reference run
+result-3-44,count,,19,output/results/result-3-43_teeth-models.csv,count,2,reference run
+result-3-44,tau,,10,output/results/result-3-43_teeth-models.csv,tau,2,reference run
+result-3-44,tau,,20,output/results/result-3-43_teeth-models.csv,tau,3,reference run
+result-3-44,tau,,30,output/results/result-3-43_teeth-models.csv,tau,4,reference run
+result-3-44,tau,,40,output/results/result-3-43_teeth-models.csv,tau,5,reference run
+result-3-44,tau,,50,output/results/result-3-43_teeth-models.csv,tau,6,reference run
+result-3-44,tau,,61,output/results/result-3-43_teeth-models.csv,tau,7,reference run
+result-3-44,tau,,67,output/results/result-3-43_teeth-models.csv,tau,8,reference run
+result-3-44,tau,,80,output/results/result-3-43_teeth-models.csv,tau,9,reference run
+result-3-44,tau,,91,output/results/result-3-43_teeth-models.csv,tau,10,reference run
+result-3-44,tau,,96,output/results/result-3-43_teeth-models.csv,tau,11,reference run
+result-3-44,tau,,105,output/results/result-3-43_teeth-models.csv,tau,12,reference run
+result-3-44,tau,,120,output/results/result-3-43_teeth-models.csv,tau,13,reference run
+result-3-44,tau,,130,output/results/result-3-43_teeth-models.csv,tau,14,reference run
+result-3-44,tau,,140,output/results/result-3-43_teeth-models.csv,tau,15,reference run
+result-3-44,tau,,150,output/results/result-3-43_teeth-models.csv,tau,16,reference run
+result-3-44,tau,,160,output/results/result-3-43_teeth-models.csv,tau,17,reference run
+result-3-44,tau,,170,output/results/result-3-43_teeth-models.csv,tau,18,reference run
+result-3-44,tau,,180,output/results/result-3-43_teeth-models.csv,tau,19,reference run
+result-3-44,tau,,190,output/results/result-3-43_teeth-models.csv,tau,20,reference run
+result-3-45,acf,,0.13609963097445915,output/results/result-3-45_serial-correlation.csv,acf,1,reference run
+result-3-46,sigma,,2104.4708657763695,output/results/result-3-46_well-log-mad.csv,sigma,1,reference run
+result-3-47,sigma,,2381.169838171942,output/results/result-3-47_well-log-rms.csv,sigma,1,reference run
+result-3-48,changes,,32,output/results/result-3-48_pelt-count.csv,changes,1,reference run
+result-3-49,changes,,28,output/results/result-3-49_wbs-selection.csv,changes,1,reference run
+result-3-50,changes,,30,output/results/result-3-49_wbs-selection.csv,changes,2,reference run
+result-3-51,changes,,29,output/results/result-3-49_wbs-selection.csv,changes,3,reference run
+result-3-52,tau,,3848,output/results/result-3-52_wbs-budget-effect.csv,tau,3,additional WBS split on increasing budget
+result-3-52,tau,,3889,output/results/result-3-52_wbs-budget-effect.csv,tau,4,additional WBS split on increasing budget
+result-3-53,tau,,3778,output/results/result-3-52_wbs-budget-effect.csv,tau,1,previous location of displaced split
+result-3-53,tau,,3792,output/results/result-3-52_wbs-budget-effect.csv,tau,2,new location of displaced split
+result-3-54,nrow,,4,output/results/result-3-54_fixed-count-differences.csv,nrow,1,two split locations in each of two set differences
+result-3-55,tau,,2548,output/results/result-3-54_fixed-count-differences.csv,tau,2,reference run
+result-3-55,tau,,2547,output/results/result-3-54_fixed-count-differences.csv,tau,3,reference run
+result-3-56,difference_sigma_sq,,38.31582095794507,output/results/result-3-56_residual-cost.csv,difference_sigma_sq,1,approximate RSS gap in noise variances
+result-3-57,spacing,,212,output/results/result-3-57_mosum-spacing.csv,spacing,2,successive spacing
+result-3-57,spacing,,219,output/results/result-3-57_mosum-spacing.csv,spacing,3,successive spacing
+result-3-57,spacing,,320,output/results/result-3-57_mosum-spacing.csv,spacing,4,successive spacing
+result-3-57,spacing,,244,output/results/result-3-57_mosum-spacing.csv,spacing,5,successive spacing
+result-3-57,spacing,,241,output/results/result-3-57_mosum-spacing.csv,spacing,6,successive spacing
+result-3-57,spacing,,157,output/results/result-3-57_mosum-spacing.csv,spacing,7,successive spacing
+result-3-57,spacing,,200,output/results/result-3-57_mosum-spacing.csv,spacing,8,successive spacing
+result-3-57,spacing,,199,output/results/result-3-57_mosum-spacing.csv,spacing,9,successive spacing
+result-3-57,spacing,,181,output/results/result-3-57_mosum-spacing.csv,spacing,10,successive spacing
+result-3-57,spacing,,325,output/results/result-3-57_mosum-spacing.csv,spacing,11,successive spacing
+result-3-57,spacing,,200,output/results/result-3-57_mosum-spacing.csv,spacing,12,successive spacing
+result-3-57,spacing,,176,output/results/result-3-57_mosum-spacing.csv,spacing,13,successive spacing
+result-3-57,spacing,,326,output/results/result-3-57_mosum-spacing.csv,spacing,14,successive spacing
+result-3-57,spacing,,196,output/results/result-3-57_mosum-spacing.csv,spacing,15,successive spacing
+result-3-57,spacing,,423,output/results/result-3-57_mosum-spacing.csv,spacing,16,successive spacing
+result-3-58,tau,,1443,output/results/result-3-57_mosum-spacing.csv,tau,7,author-marked poor location
+result-3-59,short_splits_in_marked_gap,,2,output/results/result-3-57_mosum-spacing.csv,short_splits_in_marked_gap,1,bandwidth-100 detections within marked gap
+result-3-60,bandwidth_100,,0,output/results/result-3-60_mosum-missed.csv,bandwidth_100,1,fitted membership; missed change is a visual assessment
+result-3-60,multiscale,,1,output/results/result-3-60_mosum-missed.csv,multiscale,1,fitted membership; missed change is a visual assessment
+result-3-60,bandwidth_100,,1,output/results/result-3-60_mosum-missed.csv,bandwidth_100,2,fitted membership; missed change is a visual assessment
+result-3-60,multiscale,,1,output/results/result-3-60_mosum-missed.csv,multiscale,2,fitted membership; missed change is a visual assessment
+result-3-60,bandwidth_100,,1,output/results/result-3-60_mosum-missed.csv,bandwidth_100,3,fitted membership; missed change is a visual assessment
+result-3-60,multiscale,,1,output/results/result-3-60_mosum-missed.csv,multiscale,3,fitted membership; missed change is a visual assessment
+result-3-60,bandwidth_100,,1,output/results/result-3-60_mosum-missed.csv,bandwidth_100,4,fitted membership; missed change is a visual assessment
+result-3-60,multiscale,,1,output/results/result-3-60_mosum-missed.csv,multiscale,4,fitted membership; missed change is a visual assessment
+result-3-60,bandwidth_100,,0,output/results/result-3-60_mosum-missed.csv,bandwidth_100,5,fitted membership; missed change is a visual assessment
+result-3-60,multiscale,,1,output/results/result-3-60_mosum-missed.csv,multiscale,5,fitted membership; missed change is a visual assessment
+result-3-60,bandwidth_100,,1,output/results/result-3-60_mosum-missed.csv,bandwidth_100,6,fitted membership; missed change is a visual assessment
+result-3-60,multiscale,,0,output/results/result-3-60_mosum-missed.csv,multiscale,6,fitted membership; missed change is a visual assessment
+result-3-60,bandwidth_100,,1,output/results/result-3-60_mosum-missed.csv,bandwidth_100,7,fitted membership; missed change is a visual assessment
+result-3-60,multiscale,,1,output/results/result-3-60_mosum-missed.csv,multiscale,7,fitted membership; missed change is a visual assessment
+result-3-60,bandwidth_100,,1,output/results/result-3-60_mosum-missed.csv,bandwidth_100,8,fitted membership; missed change is a visual assessment
+result-3-60,multiscale,,0,output/results/result-3-60_mosum-missed.csv,multiscale,8,fitted membership; missed change is a visual assessment
+result-3-60,bandwidth_100,,0,output/results/result-3-60_mosum-missed.csv,bandwidth_100,9,fitted membership; missed change is a visual assessment
+result-3-60,multiscale,,1,output/results/result-3-60_mosum-missed.csv,multiscale,9,fitted membership; missed change is a visual assessment
+result-3-60,bandwidth_100,,0,output/results/result-3-60_mosum-missed.csv,bandwidth_100,10,fitted membership; missed change is a visual assessment
+result-3-60,multiscale,,1,output/results/result-3-60_mosum-missed.csv,multiscale,10,fitted membership; missed change is a visual assessment
+result-3-60,bandwidth_100,,0,output/results/result-3-60_mosum-missed.csv,bandwidth_100,11,fitted membership; missed change is a visual assessment
+result-3-60,multiscale,,1,output/results/result-3-60_mosum-missed.csv,multiscale,11,fitted membership; missed change is a visual assessment
+result-3-60,bandwidth_100,,0,output/results/result-3-60_mosum-missed.csv,bandwidth_100,12,fitted membership; missed change is a visual assessment
+result-3-60,multiscale,,1,output/results/result-3-60_mosum-missed.csv,multiscale,12,fitted membership; missed change is a visual assessment
+result-3-60,bandwidth_100,,1,output/results/result-3-60_mosum-missed.csv,bandwidth_100,13,fitted membership; missed change is a visual assessment
+result-3-60,multiscale,,0,output/results/result-3-60_mosum-missed.csv,multiscale,13,fitted membership; missed change is a visual assessment
+result-3-60,bandwidth_100,,1,output/results/result-3-60_mosum-missed.csv,bandwidth_100,14,fitted membership; missed change is a visual assessment
+result-3-60,multiscale,,1,output/results/result-3-60_mosum-missed.csv,multiscale,14,fitted membership; missed change is a visual assessment
+result-3-60,bandwidth_100,,1,output/results/result-3-60_mosum-missed.csv,bandwidth_100,15,fitted membership; missed change is a visual assessment
+result-3-60,multiscale,,1,output/results/result-3-60_mosum-missed.csv,multiscale,15,fitted membership; missed change is a visual assessment
+result-3-61,nrow,,11,output/results/result-3-61_elbow-count.csv,nrow,1,model size at visually chosen elbow
+result-3-62,nrow,,11,output/results/result-3-61_elbow-count.csv,nrow,1,model size at visually chosen elbow
+result-3-63,difference,,0,output/results/result-3-61_elbow-count.csv,difference,1,difference between ordered fitted locations
+result-3-63,difference,,0,output/results/result-3-61_elbow-count.csv,difference,2,difference between ordered fitted locations
+result-3-63,difference,,0,output/results/result-3-61_elbow-count.csv,difference,3,difference between ordered fitted locations
+result-3-63,difference,,0,output/results/result-3-61_elbow-count.csv,difference,4,difference between ordered fitted locations
+result-3-63,difference,,0,output/results/result-3-61_elbow-count.csv,difference,5,difference between ordered fitted locations
+result-3-63,difference,,0,output/results/result-3-61_elbow-count.csv,difference,6,difference between ordered fitted locations
+result-3-63,difference,,0,output/results/result-3-61_elbow-count.csv,difference,7,difference between ordered fitted locations
+result-3-63,difference,,0,output/results/result-3-61_elbow-count.csv,difference,8,difference between ordered fitted locations
+result-3-63,difference,,0,output/results/result-3-61_elbow-count.csv,difference,9,difference between ordered fitted locations
+result-3-63,difference,,1,output/results/result-3-61_elbow-count.csv,difference,10,difference between ordered fitted locations
+result-3-63,difference,,0,output/results/result-3-61_elbow-count.csv,difference,11,difference between ordered fitted locations
+result-4-01,penalty,,500000000,output/results/result-4-01_biweight-penalty.csv,penalty,1,supplied empirical penalty
+result-4-02,changes,,11,output/results/result-4-02_sawtooth-model-size.csv,changes,1,minimum MSE
+result-4-03,changes,,27,output/results/result-4-02_sawtooth-model-size.csv,changes,2,minimum mean squared error
+result-4-06,changes,,11,output/results/result-4-06_sinusoid-count.csv,changes,1,minimum MSE
+result-4-04,seconds,,1.4724879264831543,output/results/result-4-04_sawtooth-timings.csv,seconds,1,elapsed seconds vary by machine and run
+result-4-05,seconds,,0.4418470859527588,output/results/result-4-04_sawtooth-timings.csv,seconds,2,elapsed seconds vary by machine and run
+result-4-16,seconds,,0.004876852035522461,output/results/result-4-16_decay-timings.csv,seconds,1,elapsed seconds vary by machine and run
+result-4-17,seconds,,0.1060788631439209,output/results/result-4-16_decay-timings.csv,seconds,2,elapsed seconds vary by machine and run
+result-4-07,correct_spike,,-0.9999999999999982,output/results/result-4-07_vr-unit.csv,correct_spike,1,reference run
+result-4-07,isolated_spike,,0.9999925466870603,output/results/result-4-07_vr-unit.csv,isolated_spike,1,reference run
+result-4-09,gamma,,0.986,output/results/result-4-09_calcium-decay.csv,gamma,1,reference run
+result-4-09,baseline,,0,output/results/result-4-09_calcium-decay.csv,baseline,1,reference run
+result-4-10,spikes,,13,output/results/result-4-10_spike-count.csv,spikes,1,reference run
+result-4-10,spikes,,13,output/results/result-4-10_spike-count.csv,spikes,2,reference run
+result-4-10,spikes,,13,output/results/result-4-10_spike-count.csv,spikes,3,reference run
+result-4-10,spikes,,13,output/results/result-4-10_spike-count.csv,spikes,4,reference run
+result-4-11,threshold,,0.26,output/results/result-4-11_spike-threshold.csv,threshold,1,reference run
+result-4-11,source_count,,17,output/results/result-4-11_spike-threshold.csv,source_count,1,comparison with path column 120
+result-4-12,vr,,8.576821743525883,output/results/result-4-12_spike-distances.csv,vr,1,direct comparison on observation grid
+result-4-12,source_alignment,,8.523630731734745,output/results/result-4-12_spike-distances.csv,source_alignment,1,sensitivity check with one-bin shift
+result-4-13,vr,,4.561345607814965,output/results/result-4-12_spike-distances.csv,vr,2,direct comparison on observation grid
+result-4-13,source_alignment,,4.334891679287492,output/results/result-4-12_spike-distances.csv,source_alignment,2,sensitivity check with one-bin shift
+result-4-19,vr,,15.215327362093781,output/results/result-4-19_test-distances.csv,vr,1,direct comparison on observation grid
+result-4-19,source_alignment,,16.181421088077297,output/results/result-4-19_test-distances.csv,source_alignment,1,sensitivity check with one-bin shift
+result-4-20,vr,,16.57774022187375,output/results/result-4-19_test-distances.csv,vr,2,direct comparison on observation grid
+result-4-20,source_alignment,,18.969542697290628,output/results/result-4-19_test-distances.csv,source_alignment,2,sensitivity check with one-bin shift
+result-4-14,negative_jumps,,2,output/results/result-4-14_negative-spikes.csv,negative_jumps,1,reference run
+result-4-15,penalty,,1.2,output/results/result-4-15_graph-penalty.csv,penalty,1,reference run
+result-4-18,occupied_bins,,107,output/results/result-4-18_test-spikes.csv,occupied_bins,1,reference run
+result-4-18,reference_spikes,,108,output/results/result-4-18_test-spikes.csv,reference_spikes,1,one bin contains two spikes
+result-4-21,threshold,,0.5,output/results/result-4-21_geometric-cutoff.csv,threshold,1,fixed threshold
+result-5-01,value,,8,output/results/result-5-01_pooled-ranks.csv,value,1,reference run
+result-5-01,sign,,1,output/results/result-5-01_pooled-ranks.csv,sign,1,reference run
+result-5-01,value,,10,output/results/result-5-01_pooled-ranks.csv,value,2,reference run
+result-5-01,sign,,1,output/results/result-5-01_pooled-ranks.csv,sign,2,reference run
+result-5-01,value,,11,output/results/result-5-01_pooled-ranks.csv,value,3,reference run
+result-5-01,sign,,-1,output/results/result-5-01_pooled-ranks.csv,sign,3,reference run
+result-5-01,value,,13,output/results/result-5-01_pooled-ranks.csv,value,4,reference run
+result-5-01,sign,,-1,output/results/result-5-01_pooled-ranks.csv,sign,4,reference run
+result-5-01,value,,15,output/results/result-5-01_pooled-ranks.csv,value,5,reference run
+result-5-01,sign,,1,output/results/result-5-01_pooled-ranks.csv,sign,5,reference run
+result-5-01,value,,16,output/results/result-5-01_pooled-ranks.csv,value,6,reference run
+result-5-01,sign,,-1,output/results/result-5-01_pooled-ranks.csv,sign,6,reference run
+result-5-02,location,,218,output/results/result-5-02_quantile-location.csv,location,2,book describes approximately 200
+result-5-02,location,,220,output/results/result-5-02_quantile-location.csv,location,3,book describes approximately 200
+result-5-03,left_greater,,0.5,output/results/result-5-03_null-rank-prob.csv,left_greater,1,reference run
+result-5-03,right_greater,,0.5,output/results/result-5-03_null-rank-prob.csv,right_greater,1,reference run
+result-5-04,positive,,137,output/results/result-5-04_variance-location.csv,positive,1,sign of row CUSUM at the variance change
+result-5-04,negative,,161,output/results/result-5-04_variance-location.csv,negative,1,sign of row CUSUM at the variance change
+result-5-04,zero,,2,output/results/result-5-04_variance-location.csv,zero,1,sign of row CUSUM at the variance change
+result-5-05,carlstein,,0,output/results/result-5-05_constant-ties.csv,carlstein,1,reference run
+result-5-05,carlstein,,0,output/results/result-5-05_constant-ties.csv,carlstein,2,reference run
+result-5-05,carlstein,,0,output/results/result-5-05_constant-ties.csv,carlstein,3,reference run
+result-5-05,carlstein,,0,output/results/result-5-05_constant-ties.csv,carlstein,4,reference run
+result-5-05,carlstein,,0,output/results/result-5-05_constant-ties.csv,carlstein,5,reference run
+result-5-05,carlstein,,0,output/results/result-5-05_constant-ties.csv,carlstein,6,reference run
+result-5-05,carlstein,,0,output/results/result-5-05_constant-ties.csv,carlstein,7,reference run
+result-5-05,carlstein,,0,output/results/result-5-05_constant-ties.csv,carlstein,8,reference run
+result-5-05,carlstein,,0,output/results/result-5-05_constant-ties.csv,carlstein,9,reference run
+result-6-01,recorded,,891,output/results/result-6-01_valid-tests.csv,recorded,1,reference run
+result-6-05,percent,,0,output/results/result-6-05_smuce-coverage.csv,percent,1,"no exact counts, hence zero coverage"
+result-6-06,percent,,26.5,output/results/result-6-05_smuce-coverage.csv,percent,2,percentage rounded to a whole percent
+result-6-07,empty,,0,output/results/result-6-07_spurious-intervals.csv,empty,1,reference run
+result-6-08,tau,,120,output/results/result-6-08_conditional-split.csv,tau,1,fixed perturbation location
+result-6-09,tau,,101,output/results/result-6-09_selected-split.csv,tau,1,reference run
+result-6-10,additional,,3,output/results/result-6-10_additional-intervals.csv,additional,1,reference run
+result-6-11,changes,,4,output/results/result-6-11_selected-count.csv,changes,1,reference run
+result-6-11,p_values,,4,output/results/result-6-11_selected-count.csv,p_values,1,reference run
+result-6-12,selective,,2,output/results/result-6-12_adjusted-detections.csv,selective,1,reference run
+result-6-13,mosum,,2,output/results/result-6-12_adjusted-detections.csv,mosum,1,reference run
+result-6-14,selective,,3,output/results/result-6-14_adjusted-long.csv,selective,1,reference run
+result-6-15,mosum,,2,output/results/result-6-14_adjusted-long.csv,mosum,1,reference run
+result-6-16,constant,,0.8197466000000004,output/results/result-6-16_nsp-calibration.csv,constant,1,reference run
+result-6-17,nrow,,7,output/results/result-6-17_covid-intervals.csv,nrow,1,reference run
+result-6-18,intervals,,7,output/results/result-6-18_blocks-no-overlap.csv,intervals,1,reference run
+result-6-19,missed,,4,output/results/result-6-18_blocks-no-overlap.csv,missed,1,reference run
+result-6-20,intervals,,9,output/results/result-6-20_blocks-overlap.csv,intervals,1,reference run
+result-6-21,covered,,8,output/results/result-6-20_blocks-overlap.csv,covered,1,reference run
+result-6-22,truth,,307,output/results/result-6-20_blocks-overlap.csv,truth,3,reference run
+result-6-22,covering_intervals,,0,output/results/result-6-20_blocks-overlap.csv,covering_intervals,3,reference run
+result-6-22,truth,,901,output/results/result-6-20_blocks-overlap.csv,truth,7,reference run
+result-6-22,covering_intervals,,0,output/results/result-6-20_blocks-overlap.csv,covering_intervals,7,reference run
+result-6-22,truth,,1597,output/results/result-6-20_blocks-overlap.csv,truth,10,reference run
+result-6-22,covering_intervals,,0,output/results/result-6-20_blocks-overlap.csv,covering_intervals,10,reference run
+result-6-23,nrow,,11,output/results/result-6-23_two-stage-lengths.csv,nrow,1,reference run
+result-6-23,true_changes,,1,output/results/result-6-23_two-stage-lengths.csv,true_changes,1,reference run
+result-6-24,width,,1,output/results/result-6-23_two-stage-lengths.csv,width,1,reference run
+result-6-23,true_changes,,1,output/results/result-6-23_two-stage-lengths.csv,true_changes,2,reference run
+result-6-24,width,,1,output/results/result-6-23_two-stage-lengths.csv,width,2,reference run
+result-6-23,true_changes,,1,output/results/result-6-23_two-stage-lengths.csv,true_changes,3,reference run
+result-6-24,width,,1,output/results/result-6-23_two-stage-lengths.csv,width,3,reference run
+result-6-23,true_changes,,1,output/results/result-6-23_two-stage-lengths.csv,true_changes,4,reference run
+result-6-24,width,,1,output/results/result-6-23_two-stage-lengths.csv,width,4,reference run
+result-6-23,true_changes,,1,output/results/result-6-23_two-stage-lengths.csv,true_changes,5,reference run
+result-6-24,width,,1,output/results/result-6-23_two-stage-lengths.csv,width,5,reference run
+result-6-23,true_changes,,1,output/results/result-6-23_two-stage-lengths.csv,true_changes,6,reference run
+result-6-24,width,,1,output/results/result-6-23_two-stage-lengths.csv,width,6,reference run
+result-6-23,true_changes,,1,output/results/result-6-23_two-stage-lengths.csv,true_changes,7,reference run
+result-6-24,width,,3,output/results/result-6-23_two-stage-lengths.csv,width,7,reference run
+result-6-23,true_changes,,1,output/results/result-6-23_two-stage-lengths.csv,true_changes,8,reference run
+result-6-24,width,,1,output/results/result-6-23_two-stage-lengths.csv,width,8,reference run
+result-6-23,true_changes,,1,output/results/result-6-23_two-stage-lengths.csv,true_changes,9,reference run
+result-6-24,width,,1,output/results/result-6-23_two-stage-lengths.csv,width,9,reference run
+result-6-23,true_changes,,1,output/results/result-6-23_two-stage-lengths.csv,true_changes,10,reference run
+result-6-24,width,,4,output/results/result-6-23_two-stage-lengths.csv,width,10,reference run
+result-6-23,true_changes,,1,output/results/result-6-23_two-stage-lengths.csv,true_changes,11,reference run
+result-6-24,width,,1,output/results/result-6-23_two-stage-lengths.csv,width,11,reference run
+result-6-25,width,,45,output/results/result-6-25_one-stage-lengths.csv,width,1,largest width
+result-6-25,width,,10,output/results/result-6-25_one-stage-lengths.csv,width,11,smallest width
+result-6-26,min_spacing,,45,output/results/result-6-26_initial-grid.csv,min_spacing,1,reference run
+result-6-26,max_spacing,,46,output/results/result-6-26_initial-grid.csv,max_spacing,1,reference run
+result-6-27,first_width,,45,output/results/result-6-26_initial-grid.csv,first_width,1,reference run
+result-7-01,tau,,292,output/results/result-7-01_inspect-counts.csv,tau,1,root and strongest eligible child in each scenario
+result-7-01,tau,,499,output/results/result-7-01_inspect-counts.csv,tau,2,root and strongest eligible child in each scenario
+result-7-01,tau,,294,output/results/result-7-01_inspect-counts.csv,tau,3,root and strongest eligible child in each scenario
+result-7-01,tau,,499,output/results/result-7-01_inspect-counts.csv,tau,4,root and strongest eligible child in each scenario
+result-7-01,tau,,86,output/results/result-7-01_inspect-counts.csv,tau,5,root and strongest eligible child in each scenario
+result-7-01,tau,,503,output/results/result-7-01_inspect-counts.csv,tau,6,root and strongest eligible child in each scenario
+result-7-01,tau,,438,output/results/result-7-01_inspect-counts.csv,tau,7,root and strongest eligible child in each scenario
+result-7-01,tau,,469,output/results/result-7-01_inspect-counts.csv,tau,8,root and strongest eligible child in each scenario
+result-7-02,scenarios,,1,output/results/result-7-02_noise-models.csv,scenarios,1,reference run
+result-7-03,lag_two,,0.04000000000000001,output/results/result-7-03_ar-lags.csv,lag_two,1,reference run
+result-7-04,count,,65,output/results/result-7-04_ar-count.csv,count,1,reference run
+result-7-05,long_run,,1.4999999999999998,output/results/result-7-05_ar-inflation.csv,long_run,1,reference run
+result-7-06,count,,60,output/results/result-7-06_adjusted-inspect.csv,count,1,reference run
+result-7-07,max_true,,1,output/results/result-7-07_heavy-tail-clean.csv,max_true,1,reference run
+result-7-08,count,,20,output/results/result-7-08_trimmed-inspect.csv,count,1,reference run
+result-7-09,at_300,,15.661883727134368,output/results/result-7-08_trimmed-inspect.csv,at_300,1,reference run
+result-7-09,at_500,,21.72147990704672,output/results/result-7-08_trimmed-inspect.csv,at_500,1,reference run
+result-7-10,false_min,,8.255254469055787,output/results/result-7-08_trimmed-inspect.csv,false_min,1,reference run
+result-7-10,false_max,,11.038600829631198,output/results/result-7-08_trimmed-inspect.csv,false_max,1,reference run
+result-7-11,low,,11.1,output/results/result-7-11_threshold-range.csv,low,1,reference run
+result-7-11,high,,15.6,output/results/result-7-11_threshold-range.csv,high,1,reference run
+result-7-12,count,,65,output/results/result-7-12_untrimmed-inspect.csv,count,1,reference run
+result-7-13,at_300,,14.628056577758796,output/results/result-7-12_untrimmed-inspect.csv,at_300,1,reference run
+result-7-13,at_500,,8.227289362110337,output/results/result-7-12_untrimmed-inspect.csv,at_500,1,reference run
+result-7-14,false_max,,21.72147990704672,output/results/result-7-12_untrimmed-inspect.csv,false_max,1,reference run
+result-7-15,above_printed,,4,output/results/result-7-12_untrimmed-inspect.csv,above_printed,1,excludes the two nearest estimates at 302 and 499
+result-3-01,sample_size,10000,,,,,"cited study; published value checked, no local estimate"
+result-4-08,neurons,60000,,,,,"cited study; published value checked, no local estimate"
+result-6-02,lower_percent,4,,,,,"cited study; published value checked, no local estimate"
+result-6-02,upper_percent,12,,,,,"cited study; published value checked, no local estimate"
+result-6-03,coverage_percent,55,,,,,"cited study; published value checked, no local estimate"
+result-6-04,coverage_percent,84,,,,,"cited study; published value checked, no local estimate"
+result-8-16,duration_seconds,25000,,,,,"cited study; published value checked, no local estimate"
+result-8-17,duration_seconds,2,,,,,"cited study; published value checked, no local estimate"
+result-8-21,sigma_premium,0.1,,,,,"cited study; published value checked, no local estimate"
+result-8-01,nrow,,4,output/results/result-8-01_active-quadratics.csv,nrow,1,reference run
+result-8-02,tau,,3,output/results/result-8-01_active-quadratics.csv,tau,1,reference run
+result-8-02,tau,,14,output/results/result-8-01_active-quadratics.csv,tau,2,reference run
+result-8-02,tau,,17,output/results/result-8-01_active-quadratics.csv,tau,3,reference run
+result-8-02,tau,,19,output/results/result-8-01_active-quadratics.csv,tau,4,reference run
+result-8-03,pruned,,1,output/results/result-8-03_pruned-candidates.csv,pruned,1,reference run
+result-8-03,pruned,,0,output/results/result-8-03_pruned-candidates.csv,pruned,2,reference run
+result-8-04,mean_active_side,,12.111360000000184,output/results/result-8-04_quadratic-count.csv,mean_active_side,1,reference run
+result-8-05,mosum,,26.69405888469392,output/results/result-8-05_known-thresholds.csv,mosum,1,reference run
+result-8-06,page,,27.520601345828172,output/results/result-8-05_known-thresholds.csv,page,1,reference run
+result-8-07,focus,,28.5937505557457,output/results/result-8-05_known-thresholds.csv,focus,1,reference run
+result-8-08,page,,26.812298391724745,output/results/result-8-08_short-grid-thresholds.csv,page,1,reference run
+result-8-09,mosum,,25.143675516431976,output/results/result-8-08_short-grid-thresholds.csv,mosum,1,reference run
+result-8-10,lower,,0.16817928305074295,output/results/result-8-10_delay-range.csv,lower,1,reference run
+result-8-10,upper,,1.902731384004355,output/results/result-8-10_delay-range.csv,upper,1,reference run
+result-8-11,page,,76.01215039344412,output/results/result-8-11_trained-wide.csv,page,1,reference run
+result-8-12,mosum,,48.35429150217484,output/results/result-8-11_trained-wide.csv,mosum,1,reference run
+result-8-13,focus,,28.467406447057023,output/results/result-8-11_trained-wide.csv,focus,1,reference run
+result-8-14,page,,34.035192925757656,output/results/result-8-14_trained-reduced.csv,page,1,reference run
+result-8-15,mosum,,29.807962747726272,output/results/result-8-14_trained-reduced.csv,mosum,1,reference run
+result-8-18,gain,,0.4718409083209991,output/results/result-8-18_burst-gains.csv,gain,20,"largest simulated intensity, 500 photons"
+result-8-19,gain,,0.1984780582443415,output/results/result-8-18_burst-gains.csv,gain,40,"largest simulated intensity, 500 photons"
+result-8-20,gain,,0,output/results/result-8-18_burst-gains.csv,gain,60,"largest simulated intensity, 500 photons"

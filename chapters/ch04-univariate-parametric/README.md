@@ -1,0 +1,60 @@
+# Chapter 4. Other Parametric Multiple Change-Point Problems in Univariate Data
+
+Run each script from the repository root. The timing experiment saves all 440
+measurements. The two trend simulations save their CPOP errors for reuse.
+
+<!-- begin generated inventory -->
+| Book item | Description | Script | Output |
+|---|---|---|---|
+| Figure 4.1 | Evolution of quadratic costs and functional pruning | [fig-4-01_fpop.R](../../chapters/ch04-univariate-parametric/fig-4-01_fpop.R) | [fig-4-01_fpop.pdf](../../output/figures/fig-4-01_fpop.pdf) |
+| Figure 4.2 | PELT and FPOP run times with and without repeated changes | [fig-4-02_pelt-fpop-timings.R](../../chapters/ch04-univariate-parametric/fig-4-02_pelt-fpop-timings.R) | [fig-4-02_pelt-fpop-timings.pdf](../../output/figures/fig-4-02_pelt-fpop-timings.pdf) |
+| Figure 4.3 | Positive-jump and minimum-jump restrictions on cost functions | [fig-4-03_constrained-costs.R](../../chapters/ch04-univariate-parametric/fig-4-03_constrained-costs.R) | [fig-4-03_constrained-costs.pdf](../../output/figures/fig-4-03_constrained-costs.pdf) |
+| Figure 4.4 | Penalty allowing small smooth fluctuations and large jumps | [fig-4-04_hybrid-penalty.R](../../chapters/ch04-univariate-parametric/fig-4-04_hybrid-penalty.R) | [fig-4-04_hybrid-penalty.pdf](../../output/figures/fig-4-04_hybrid-penalty.pdf) |
+| Figure 4.5 | DeCAFS fit to the cleaned well log | [fig-4-05_well-log-decafs.R](../../chapters/ch04-univariate-parametric/fig-4-05_well-log-decafs.R) | [fig-4-05_well-log-decafs.pdf](../../output/figures/fig-4-05_well-log-decafs.pdf) |
+| listing-4-01 | Fit DeCAFS to cleaned borehole measurements | [listing-4-01_decafs.R](../../chapters/ch04-univariate-parametric/listing-4-01_decafs.R) | Console |
+| Figure 4.6 | Squared-error and biweight fits to borehole measurements with outliers | [fig-4-06_well-log-robust.R](../../chapters/ch04-univariate-parametric/fig-4-06_well-log-robust.R) | [fig-4-06_well-log-robust.pdf](../../output/figures/fig-4-06_well-log-robust.pdf) |
+| result-4-01 | Empirical penalty chosen for the raw well log (500 million) | [fig-4-06_well-log-robust.R](../../chapters/ch04-univariate-parametric/fig-4-06_well-log-robust.R) | [result-4-01_biweight-penalty.csv](../../output/results/result-4-01_biweight-penalty.csv) |
+| listing-4-02 | Apply biweight loss to the raw well log | [listing-4-02_robseg.R](../../chapters/ch04-univariate-parametric/listing-4-02_robseg.R) | Console |
+| listing-4-03 | Generate a noisy sawtooth mean | [listing-4-03_sawtooth.R](../../chapters/ch04-univariate-parametric/listing-4-03_sawtooth.R) | Console |
+| listing-4-04 | Fit a first-order trend filter | [listing-4-04_trend-filter.R](../../chapters/ch04-univariate-parametric/listing-4-04_trend-filter.R) | Console |
+| listing-4-05 | Fit CPOP at the BIC penalty | [listing-4-05_cpop.R](../../chapters/ch04-univariate-parametric/listing-4-05_cpop.R) | Console |
+| listing-4-06 | Extract a fitted mean from CPOP | [listing-4-06_cpop-estimate.R](../../chapters/ch04-univariate-parametric/listing-4-06_cpop-estimate.R) | Console |
+| listing-4-07 | Vary the slope-change penalty with CROPS | [listing-4-07_cpop-crops.R](../../chapters/ch04-univariate-parametric/listing-4-07_cpop-crops.R) | [listing-4-07_cpop-path.csv](../../output/results/listing-4-07_cpop-path.csv) |
+| result-4-02 | Knots at smallest CPOP error for the sawtooth (11) | [fig-4-07_sawtooth.R](../../chapters/ch04-univariate-parametric/fig-4-07_sawtooth.R) | [result-4-02_sawtooth-model-size.csv](../../output/results/result-4-02_sawtooth-model-size.csv) |
+| result-4-03 | Trend-filter knot count at smallest error relative to truth (27) | [fig-4-07_sawtooth.R](../../chapters/ch04-univariate-parametric/fig-4-07_sawtooth.R) | [result-4-02_sawtooth-model-size.csv](../../output/results/result-4-02_sawtooth-model-size.csv) |
+| result-4-04 | Time for the single-penalty CPOP fit (1.47 seconds) | [fig-4-07_sawtooth.R](../../chapters/ch04-univariate-parametric/fig-4-07_sawtooth.R) | [result-4-04_sawtooth-timings.csv](../../output/results/result-4-04_sawtooth-timings.csv) |
+| result-4-05 | Time for the trend-filter path (0.44 seconds) | [fig-4-07_sawtooth.R](../../chapters/ch04-univariate-parametric/fig-4-07_sawtooth.R) | [result-4-04_sawtooth-timings.csv](../../output/results/result-4-04_sawtooth-timings.csv) |
+| Figure 4.7 | Trend filtering and penalised change-in-slope fits to a sawtooth signal, with errors | [fig-4-07_sawtooth.R](../../chapters/ch04-univariate-parametric/fig-4-07_sawtooth.R) | [fig-4-07_sawtooth.pdf](../../output/figures/fig-4-07_sawtooth.pdf) |
+| result-4-06 | Knots in the most accurate piecewise-linear L0 sinusoid approximation (11) | [fig-4-08_sinusoid.R](../../chapters/ch04-univariate-parametric/fig-4-08_sinusoid.R) | [result-4-06_sinusoid-count.csv](../../output/results/result-4-06_sinusoid-count.csv) |
+| Figure 4.8 | Piecewise-linear and quadratic fits to a sinusoid, with errors and model sizes | [fig-4-08_sinusoid.R](../../chapters/ch04-univariate-parametric/fig-4-08_sinusoid.R) | [fig-4-08_sinusoid.pdf](../../output/figures/fig-4-08_sinusoid.pdf) |
+| data-calcium | Spikefinder training series 7, cell 13, downloaded on first use | [calcium.R](../../data-raw/calcium.R) | [Create calcium.csv locally](../../data/README.md#calcium-imaging) |
+| result-4-07 | Change in VR distance for adding one correct spike or one isolated false spike (about minus or plus 1) | [fig-4-09_calcium-spikes.R](../../chapters/ch04-univariate-parametric/fig-4-09_calcium-spikes.R) | [result-4-07_vr-unit.csv](../../output/results/result-4-07_vr-unit.csv) |
+| result-4-08 | Reported scale of an external calcium imaging study (nearly 60,000 neurons) | Literature | Published source |
+| data-population-imaging | Large population imaging study cited as a computational example | Literature | Published source |
+| result-4-09 | Geometric decay and baseline taken from earlier fits (0.986 and 0) | [fig-4-09_calcium-spikes.R](../../chapters/ch04-univariate-parametric/fig-4-09_calcium-spikes.R) | [result-4-09_calcium-decay.csv](../../output/results/result-4-09_calcium-decay.csv) |
+| listing-4-08 | Fit a generalised lasso to the first ten seconds of fluorescence | [listing-4-08_calcium-l1.R](../../chapters/ch04-univariate-parametric/listing-4-08_calcium-l1.R) | Console |
+| listing-4-09 | Compute the spike path with an unrestricted L0 fit | [listing-4-09_calcium-l0.R](../../chapters/ch04-univariate-parametric/listing-4-09_calcium-l0.R) | Console |
+| Figure 4.9 | Fluorescence fits and inferred spikes under L1 and L0 penalties | [fig-4-09_calcium-spikes.R](../../chapters/ch04-univariate-parametric/fig-4-09_calcium-spikes.R) | [fig-4-09_calcium-spikes.pdf](../../output/figures/fig-4-09_calcium-spikes.pdf) |
+| result-4-10 | Reference spike count in the first 1000 measurements (13) and matched fitted counts | [fig-4-09_calcium-spikes.R](../../chapters/ch04-univariate-parametric/fig-4-09_calcium-spikes.R) | [result-4-10_spike-count.csv](../../output/results/result-4-10_spike-count.csv) |
+| result-4-11 | Illustrated L1 threshold of 0.26 and minimum grid distance of 7.44 at 0.29, 0.30 and 0.31 | [fig-4-09_calcium-spikes.R](../../chapters/ch04-univariate-parametric/fig-4-09_calcium-spikes.R) | [result-4-11_spike-threshold.csv](../../output/results/result-4-11_spike-threshold.csv) |
+| result-4-12 | Van Rossum distance for post-processed L1 spikes (8.58) | [fig-4-09_calcium-spikes.R](../../chapters/ch04-univariate-parametric/fig-4-09_calcium-spikes.R) | [result-4-12_spike-distances.csv](../../output/results/result-4-12_spike-distances.csv) |
+| result-4-13 | Van Rossum distance for L0 spikes (4.56) | [fig-4-09_calcium-spikes.R](../../chapters/ch04-univariate-parametric/fig-4-09_calcium-spikes.R) | [result-4-12_spike-distances.csv](../../output/results/result-4-12_spike-distances.csv) |
+| listing-4-10 | Constrain inferred spikes to be positive | [listing-4-10_calcium-positive.R](../../chapters/ch04-univariate-parametric/listing-4-10_calcium-positive.R) | Console |
+| Figure 4.10 | Fits and spikes with and without positive-jump constraints | [fig-4-10_calcium-positivity.R](../../chapters/ch04-univariate-parametric/fig-4-10_calcium-positivity.R) | [fig-4-10_calcium-positivity.pdf](../../output/figures/fig-4-10_calcium-positivity.pdf) |
+| result-4-14 | Negative jumps in the unconstrained spike fit (2) | [fig-4-10_calcium-positivity.R](../../chapters/ch04-univariate-parametric/fig-4-10_calcium-positivity.R) | [result-4-14_negative-spikes.csv](../../output/results/result-4-14_negative-spikes.csv) |
+| listing-4-11 | Build the gfpop graph and fit monotone decay | [listing-4-11_calcium-graph.R](../../chapters/ch04-univariate-parametric/listing-4-11_calcium-graph.R) | Console |
+| result-4-15 | Selected monotone-graph penalty per spike (1.2) | [fig-4-11_calcium-decay.R](../../chapters/ch04-univariate-parametric/fig-4-11_calcium-decay.R) | [result-4-15_graph-penalty.csv](../../output/results/result-4-15_graph-penalty.csv) |
+| result-4-16 | Time for the monotone calcium decay fit (0.005 seconds) | [fig-4-11_calcium-decay.R](../../chapters/ch04-univariate-parametric/fig-4-11_calcium-decay.R) | [result-4-16_decay-timings.csv](../../output/results/result-4-16_decay-timings.csv) |
+| result-4-17 | Time for the geometric decay regularisation path (0.11 seconds) | [fig-4-11_calcium-decay.R](../../chapters/ch04-univariate-parametric/fig-4-11_calcium-decay.R) | [result-4-16_decay-timings.csv](../../output/results/result-4-16_decay-timings.csv) |
+| result-4-18 | Recorded spikes in the held-out segment (108 in 107 bins) | [fig-4-12_calcium-test.R](../../chapters/ch04-univariate-parametric/fig-4-12_calcium-test.R) | [result-4-18_test-spikes.csv](../../output/results/result-4-18_test-spikes.csv) |
+| result-4-19 | Held-out van Rossum distance under monotone decay (15.22) | [fig-4-12_calcium-test.R](../../chapters/ch04-univariate-parametric/fig-4-12_calcium-test.R) | [result-4-19_test-distances.csv](../../output/results/result-4-19_test-distances.csv) |
+| result-4-20 | Held-out van Rossum distance under geometric decay (16.58) | [fig-4-12_calcium-test.R](../../chapters/ch04-univariate-parametric/fig-4-12_calcium-test.R) | [result-4-19_test-distances.csv](../../output/results/result-4-19_test-distances.csv) |
+| Figure 4.11 | Fits under monotone and geometric fluorescence decay | [fig-4-11_calcium-decay.R](../../chapters/ch04-univariate-parametric/fig-4-11_calcium-decay.R) | [fig-4-11_calcium-decay.pdf](../../output/figures/fig-4-11_calcium-decay.pdf) |
+| Figure 4.12 | Spike recovery on held-out data for two decay models | [fig-4-12_calcium-test.R](../../chapters/ch04-univariate-parametric/fig-4-12_calcium-test.R) | [fig-4-12_calcium-test.pdf](../../output/figures/fig-4-12_calcium-test.pdf) |
+| result-4-21 | Fixed jump threshold for the geometric decay model (0.5) | [fig-4-12_calcium-test.R](../../chapters/ch04-univariate-parametric/fig-4-12_calcium-test.R) | [result-4-21_geometric-cutoff.csv](../../output/results/result-4-21_geometric-cutoff.csv) |
+| Figure 4.13 | Signal, contrast functions and their inner products for changes in slope | [fig-4-13_not-contrasts.R](../../chapters/ch04-univariate-parametric/fig-4-13_not-contrasts.R) | [fig-4-13_not-contrasts.pdf](../../output/figures/fig-4-13_not-contrasts.pdf) |
+| listing-4-12 | Simulate a continuous mean with four changes in slope | [listing-4-12_not-data.R](../../chapters/ch04-univariate-parametric/listing-4-12_not-data.R) | Console |
+| listing-4-13 | Compute the NOT solution path | [listing-4-13_not-path.R](../../chapters/ch04-univariate-parametric/listing-4-13_not-path.R) | Console |
+| listing-4-14 | Select changes in slope by sSIC | [listing-4-14_not-ssic.R](../../chapters/ch04-univariate-parametric/listing-4-14_not-ssic.R) | Console |
+| Figure 4.14 | NOT segmentation of a simulated continuous piecewise-linear mean | [fig-4-14_not-fit.R](../../chapters/ch04-univariate-parametric/fig-4-14_not-fit.R) | [fig-4-14_not-fit.pdf](../../output/figures/fig-4-14_not-fit.pdf) |
+<!-- end generated inventory -->

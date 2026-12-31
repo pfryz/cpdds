@@ -1,0 +1,1 @@
+model.ic(s.not)
