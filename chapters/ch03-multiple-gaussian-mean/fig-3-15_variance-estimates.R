@@ -75,19 +75,25 @@ fitted_mean <- function(x, tau) {
 panel <- function(x, variance, show_oracle = FALSE) {
   d <- tibble(time = seq_len(n), x, fit = fitted_mean(x, fit_mean(x, variance)))
   p <- ggplot(d, aes(time, x)) + geom_line(linewidth = 0.35) +
+    scale_y_continuous(labels = book_ticks) +
     geom_segment(aes(x = time - 0.5, xend = time + 0.5, y = fit, yend = fit),
-                 colour = "red", linewidth = 0.7)
+                 colour = "red", linewidth = 0.55)
   if (show_oracle) {
     d$oracle <- fitted_mean(x, fit_mean(x, 1))
-    p <- p + geom_segment(data = d, aes(x = time - 0.5, xend = time + 0.5,
-                                        y = oracle, yend = oracle),
-                          colour = "green", linewidth = 0.4)
+    # Draw each constant stretch at once so the dashes continue across it.
+    stretches <- d |>
+      group_by(run = consecutive_id(oracle)) |>
+      summarise(start = min(time) - 0.5, end = max(time) + 0.5,
+                oracle = first(oracle))
+    p <- p + geom_segment(aes(x = start, xend = end,
+                              y = oracle, yend = oracle), data = stretches,
+                          colour = "#004A23", linewidth = 1, linetype = "32")
   }
   p + labs(x = "Time", y = NULL) + theme_book(8, minor_grid = FALSE)
 }
 fig <- panel(x$gaussian, one$mad_g) + panel(x$laplace, one$mad_l, TRUE)
-ggsave(here("output", "figures", "fig-3-15_variance-estimates.pdf"),
-       fig, width = 4.6063, height = 3.0708, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-15_variance-estimates.pdf"),
+          fig, width = 4.6063, height = 3.0708)
 folder <- here("output", "results")
 outputs <- list(
   "result-3-18_mad-gaussian.csv" = select(one, variance = mad_g),

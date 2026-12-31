@@ -17,6 +17,7 @@ source(here("R", "theme_book.R"))
 data <- read_csv(here("data", "teeth.csv"), show_col_types = FALSE)
 d <- data[data$design == "selection", ]
 fig <- ggplot(d, aes(index, observed)) + geom_line(linewidth = 0.3) +
+  scale_y_continuous(labels = book_ticks) +
   labs(x = "Time", y = "Value") + theme_book(8, minor_grid = FALSE)
-ggsave(here("output", "figures", "fig-3-22_teeth.pdf"),
-       fig, width = 3.6851, height = 2.3969, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-22_teeth.pdf"),
+          fig, width = 3.6851, height = 2.3969)

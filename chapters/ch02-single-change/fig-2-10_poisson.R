@@ -49,8 +49,9 @@ alternative <- with_seed(1000, {
   }, numeric(2))
 })
 pairs <- as_tibble(t(alternative))
-left <- ggplot(example, aes(k, gaussian)) + geom_line(colour = "red") +
+left <- ggplot(example, aes(k, gaussian)) +
   geom_line(aes(y = poisson), linewidth = 0.35) +
+  geom_line(colour = "red", linetype = "dashed") +
   labs(x = expression(tau), y = expression(LR[tau])) +
   theme_book(8, minor_grid = FALSE)
 right <- ggplot(pairs, aes(poisson, gaussian)) + geom_point(size = 0.9) +
@@ -59,8 +60,8 @@ right <- ggplot(pairs, aes(poisson, gaussian)) + geom_point(size = 0.9) +
   geom_abline(slope = 1, intercept = 0, colour = "red") +
   labs(x = "Poisson test statistic", y = "Gaussian test statistic") +
   theme_book(8, minor_grid = FALSE)
-ggsave(here("output", "figures", "fig-2-10_poisson.pdf"),
-       left + right, width = 4.6063, height = 3.0708, device = book_pdf)
+save_plot(here("output", "figures", "fig-2-10_poisson.pdf"),
+          left + right, width = 4.6063, height = 3.0708)
 power <- tibble(method = names(threshold), threshold = unname(threshold),
                 power = rowMeans(alternative > threshold))
 write_csv(power, here("output", "results", "result-2-23_poisson-power.csv"))

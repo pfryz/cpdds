@@ -37,5 +37,5 @@ fig <- ggplot(rates, aes(rho, unadjusted)) + geom_line(linewidth = 0.75) +
   coord_cartesian(xlim = c(0, 1), ylim = c(0, 1)) +
   labs(x = expression(rho[1]), y = "False positive rate") +
   theme_book(8, minor_grid = FALSE)
-ggsave(here("output", "figures", "fig-2-08_ar-false-positives.pdf"),
-       fig, width = 3.6851, height = 2.4567, device = book_pdf)
+save_plot(here("output", "figures", "fig-2-08_ar-false-positives.pdf"),
+          fig, width = 3.6851, height = 2.4567)

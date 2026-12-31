@@ -49,10 +49,13 @@ if (!file.exists(cache)) {
 power <- read_csv(cache, show_col_types = FALSE) |> arrange(d, rule, p) |>
   mutate(smoothed = Iso::pava(eta), .by = c(d, rule))
 fig <- ggplot(power, aes(p, smoothed, colour = factor(d), linetype = rule)) +
-  geom_line() + scale_x_log10() + coord_cartesian(ylim = c(0, 15.2)) +
-  scale_colour_manual(values = c("black", "red", "green"), guide = "none") +
+  geom_line(linewidth = 0.4) +
+  geom_point(aes(shape = factor(d)), size = 1.05) +
+  scale_shape_manual(values = c(16, 18, 4), guide = "none") +
+  scale_x_log10() + coord_cartesian(ylim = c(0, 15.2)) +
+  scale_colour_manual(values = c("black", "red", "#117634"), guide = "none") +
   scale_linetype_manual(values = c(matched = "solid", fixed = "dashed",
                                    sparse = "dotted"), guide = "none") +
   labs(x = "p", y = expression(eta)) + theme_book(8)
-ggsave(here("output", "figures", "fig-7-04_mixture-power.pdf"),
-       fig, width = 4.1456, height = 2.7636, device = book_pdf)
+save_plot(here("output", "figures", "fig-7-04_mixture-power.pdf"),
+          fig, width = 4.1456, height = 2.7636)

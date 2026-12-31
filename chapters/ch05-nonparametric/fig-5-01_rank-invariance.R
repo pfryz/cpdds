@@ -28,5 +28,5 @@ bottom <- rank_panel(contrast(signs(x)),
   rank_panel(contrast(signs(y)),
              expression(CUSUM(sign(exp(X[i]) - median(exp(bold(X)))))))
 fig <- top / middle / bottom
-ggsave(here("output", "figures", "fig-5-01_rank-invariance.pdf"),
-       fig, width = 4.1456, height = 4.7298, device = book_pdf)
+save_plot(here("output", "figures", "fig-5-01_rank-invariance.pdf"),
+          fig, width = 4.1456, height = 4.7298)

@@ -24,15 +24,23 @@ parts <- tibble(i = seq_len(n), level = components[, 1],
                 first = components[, 2], second = components[, 3]) |>
   pivot_longer(-i, names_to = "component", values_to = "value")
 fig <- ggplot(data, aes(i, x)) + geom_line(linewidth = 0.45) +
-  geom_line(data = parts, aes(y = value, colour = component),
-            linetype = "dashed", linewidth = 0.45) +
+  scale_y_continuous(labels = book_ticks) +
+  geom_line(data = parts, aes(y = value, colour = component,
+                                linetype = component), linewidth = 0.45) +
   scale_colour_manual(breaks = c("level", "first", "second"),
-                      values = c(level = "red", first = "green",
+                      values = c(level = "red", first = "#117634",
                                  second = "blue"),
                       labels = expression(beta[0] * bold(e)^0,
                                           beta[60] * bold(e)^60,
                                           beta[180] * bold(e)^180)) +
-  coord_cartesian(ylim = c(-4.5, 2.5)) + labs(y = "Value", colour = NULL) +
+  scale_linetype_manual(breaks = c("level", "first", "second"),
+                      values = c(level = "22", first = "52",
+                                 second = "92"),
+                      labels = expression(beta[0] * bold(e)^0,
+                                          beta[60] * bold(e)^60,
+                                          beta[180] * bold(e)^180)) +
+  coord_cartesian(ylim = c(-4.5, 2.5)) +
+  labs(y = "Value", colour = NULL, linetype = NULL) +
   theme_book(8, minor_grid = FALSE)
-ggsave(here("output", "figures", "fig-3-02_basis-expansion.pdf"), fig,
-       width = 4.6063, height = 3.1037, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-02_basis-expansion.pdf"), fig,
+          width = 4.6063, height = 3.1037)

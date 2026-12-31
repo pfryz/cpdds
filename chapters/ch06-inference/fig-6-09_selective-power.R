@@ -44,8 +44,8 @@ if (!file.exists(cache)) {
 runs <- read_csv(cache, show_col_types = FALSE)
 stopifnot(all(runs$within == (runs$distance < h)))
 fig <- pvalue_qq(runs$p[!runs$within]) | pvalue_qq(runs$p[runs$within])
-ggsave(here("output", "figures", "fig-6-09_selective-power.pdf"),
-       fig, width = 4.1456, height = 2.4182, device = book_pdf)
+save_plot(here("output", "figures", "fig-6-09_selective-power.pdf"),
+          fig, width = 4.1456, height = 2.4182)
 print(table(within = runs$within))
 print(sum(runs$distance == h))
 print(table(within = runs$within, finite_p = is.finite(runs$p)))

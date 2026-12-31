@@ -31,5 +31,5 @@ cache <- here("output", "results", "fig-8-06_delay-simulation.csv")
 d <- online_delays("trained", 2000, TRUE, eta, critical, cache)
 fig <- delay_plot(d, online_grids()$trained, limits = c(0.9, 2.1),
                   log_y = FALSE)
-ggsave(here("output", "figures", "fig-8-06_delay-trained-2000.pdf"),
-       fig, width = 4.1456, height = 2.7636, device = book_pdf)
+save_plot(here("output", "figures", "fig-8-06_delay-trained-2000.pdf"),
+          fig, width = 4.1456, height = 2.7636)

@@ -22,8 +22,8 @@ mu <- nearby_mean(20)
 x <- mu + rnorm(length(mu))
 window <- 66:135
 fig <- nearby_plot(mu, x, window)
-ggsave(here("output", "figures", "fig-3-07_restricted-cusum.pdf"),
-       fig, width = 3.4547, height = 2.3073, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-07_restricted-cusum.pdf"),
+          fig, width = 3.4547, height = 2.3073)
 peak <- tibble(tau = window[which.max(abs(cusum_profile(x[window])))])
 write_csv(peak, here("output", "results", "result-3-07_localised-cusum.csv"))
 print(peak)

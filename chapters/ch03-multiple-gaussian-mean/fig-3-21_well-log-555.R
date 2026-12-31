@@ -20,5 +20,5 @@ d <- tibble(time = 425:693, x = x[425:693])
 fig <- ggplot(d, aes(time, x)) + geom_line(linewidth = 0.3) +
   geom_vline(xintercept = 555, colour = "red") +
   labs(x = "Time", y = "Response") + theme_book(8, minor_grid = FALSE)
-ggsave(here("output", "figures", "fig-3-21_well-log-555.pdf"),
-       fig, width = 4.6063, height = 2.9960, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-21_well-log-555.pdf"),
+          fig, width = 4.6063, height = 2.9960)

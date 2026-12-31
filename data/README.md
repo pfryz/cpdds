@@ -55,7 +55,8 @@ global land–sea mean, in °C. `lower_c` and `upper_c` are the supplied
 unique years, drops the constant entity and code fields, and renames the
 four remaining columns. It preserves the downloaded decimal strings.
 Credit Met Office Hadley Centre, HadCRUT5, via Our World in Data,
-accessed 22 August 2025. Cite Morice et al. (2021). Contains public sector
+accessed 22 August 2025. Cite Morice et al. (2021).
+© British Crown Copyright, Met Office. Contains public sector
 information licensed under the Open Government Licence v3.0.
 [OWID series](https://ourworldindata.org/grapher/temperature-anomaly) ·
 [HadCRUT5](https://www.metoffice.gov.uk/hadobs/hadcrut5/) ·
@@ -177,6 +178,17 @@ and 89 bins of 2 seconds. GRB 081122614 has 398 and 40 respectively.
 bin in Fermi mission elapsed seconds. Figure 8.7 subtracts the first time
 for each series. `counts_per_s` is the number of photons in the bin divided
 by its width in seconds.
+
+The time ranges below give the first and last **bin starts** at 0.2-second
+resolution. The observation windows extend beyond the bursts.
+
+| | GRB 081101167 | GRB 081122614 |
+|---|---|---|
+| Fermi GBM trigger | bn081101167 (GRB 081101C) | bn081122614 (trigger 249057807), known as **GRB 081122B** |
+| Duration (T90) | 9.984 ± 9.051 s, detectors 4 and 5 | About 0.3 s (50–300 keV), a single spike |
+| Mission elapsed time (s) | 247204814.904 to 247204990.904 | 249057778.183 to 249057857.583 |
+| Approximate UTC | 1 Nov 2008, 04:00:14 to 04:03:10 | 22 Nov 2008, 14:42:57 to 14:44:17 |
+| Source | [Fermi GBM catalogue, Tables 5 and 6](https://arxiv.org/abs/2002.11460) | [GCN Circular 8579](https://gcn.nasa.gov/circulars/8579) |
 
 The [Poisson-FOCuS notebook](https://github.com/kesward/FOCuS/blob/f43c5f199355bf890fea3b5eb97f8f9d65429540/plot-creation/other_plots.ipynb)
 describes how the authors binned the arrival times, omitted the final

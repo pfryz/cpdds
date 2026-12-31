@@ -103,3 +103,12 @@ closest_to_truth <- function(d) {
   d$truth[i] <- truth
   d
 }
+
+# Any raised threshold also removes the descendants of a pruned split.
+inspect_survivors <- function(d, s, e, depth, threshold) {
+  root <- which(d$tau >= s & d$tau <= e & d$depth == depth)
+  if (!length(root) || d$score[root] < threshold) return(integer())
+  tau <- d$tau[root]
+  c(root, inspect_survivors(d, s, tau - 1, depth + 1, threshold),
+    inspect_survivors(d, tau + 1, e, depth + 1, threshold))
+}

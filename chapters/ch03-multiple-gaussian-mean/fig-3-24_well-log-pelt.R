@@ -25,8 +25,8 @@ pelt <- cpt.mean(x, method = "PELT", penalty = "Manual",
                  pen.value = 2 * sigma^2 * log(length(x)))
 fixed <- cpt.mean(x, method = "SegNeigh", penalty = "None", Q = 14)
 fig <- well_log_plot(x, cpts(pelt)) / well_log_plot(x, cpts(fixed))
-ggsave(here("output", "figures", "fig-3-24_well-log-pelt.pdf"),
-       fig, width = 4.6063, height = 3.8385, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-24_well-log-pelt.pdf"),
+          fig, width = 4.6063, height = 3.8385)
 count <- tibble(changes = length(cpts(pelt)))
 write_csv(count, here("output", "results", "result-3-48_pelt-count.csv"))
 print(count)

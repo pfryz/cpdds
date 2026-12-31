@@ -26,8 +26,8 @@ positive <- spike_fit(spike_path(y, TRUE), 11)
 stopifnot(length(signed$spikes) == length(truth),
           length(positive$spikes) == length(truth))
 fig <- calcium_panel(y, truth, signed, positive)
-ggsave(here("output", "figures", "fig-4-10_calcium-positivity.pdf"),
-       fig, width = 4.6063, height = 3.0708, device = book_pdf)
+save_plot(here("output", "figures", "fig-4-10_calcium-positivity.pdf"),
+          fig, width = 4.6063, height = 3.0708)
 summary <- tibble(negative_jumps = length(signed$negative),
                   positive_jumps = length(signed$spikes))
 write_csv(summary, here("output", "results",

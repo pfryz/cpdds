@@ -48,15 +48,17 @@ analysis <- map(profiles, function(name) {
   })
   left <- ggplot(tibble(time, sample), aes(time, sample)) + geom_line() +
     labs(x = "Time (s)", y = "Photon count") + theme_book(8)
-  right <- ggplot(curve, aes(intensity)) + geom_line(aes(y = focus)) +
-    geom_line(aes(y = mosum), colour = "lightblue") +
+  # Draw the dashes last so both lines show where the methods agree.
+  right <- ggplot(curve, aes(intensity)) +
+    geom_line(aes(y = mosum), colour = "#1677AB") +
+    geom_line(aes(y = focus), linetype = 2, linewidth = 0.65) +
     labs(x = "Intensity", y = "Sigma level") + theme_book(8)
   list(curve = mutate(curve, profile = name), left = left, right = right)
 })
 plots <- unlist(map(analysis, ~ list(.x$left, .x$right)), recursive = FALSE)
 fig <- wrap_plots(plots, ncol = 2)
-ggsave(here("output", "figures", "fig-8-08_burst-sensitivity.pdf"),
-       fig, width = 4.1456, height = 4.8363, device = book_pdf)
+save_plot(here("output", "figures", "fig-8-08_burst-sensitivity.pdf"),
+          fig, width = 4.1456, height = 4.8363)
 result <- map(analysis, "curve") |> list_rbind()
 write_csv(result, here("output", "results",
           "result-8-18_burst-gains.csv"))

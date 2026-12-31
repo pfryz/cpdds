@@ -27,5 +27,5 @@ for (h in c(100, 50, 25)) {
   plots <- c(plots, map(fits, mosum_panel, limits = c(0, 15)))
 }
 fig <- wrap_plots(plots, ncol = 2)
-ggsave(here("output", "figures", "fig-3-10_mosum-spacing.pdf"),
-       fig, width = 3.6851, height = 6.1416, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-10_mosum-spacing.pdf"),
+          fig, width = 3.6851, height = 6.1416)

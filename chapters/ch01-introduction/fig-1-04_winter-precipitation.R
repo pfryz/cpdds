@@ -19,11 +19,10 @@ fig <- ggplot(winter, aes(year, winter_mm)) +
   geom_line(colour = "#2c3e50", linewidth = 0.385) +
   geom_point(colour = "#1f78b4", size = 0.66, stroke = 0.275) +
   labs(title = "England & Wales Winter Precipitation Totals",
-       subtitle = "Seasonal precipitation (winter - DJF) in millimeters",
+       subtitle = "Seasonal precipitation (winter - DJF) in millimetres",
        x = "Year", y = "Winter precipitation (mm)") +
   theme_book(base_size = 7.7) +
   theme(plot.title = element_text(face = "bold"),
         plot.subtitle = element_text(colour = "grey30"))
-ggsave(here("output", "figures", "fig-1-04_winter-precipitation.pdf"), fig,
-       width = 4.4, height = 3.3, units = "in", device = book_pdf,
-       create.dir = TRUE)
+save_plot(here("output", "figures", "fig-1-04_winter-precipitation.pdf"), fig,
+          width = 4.4, height = 3.3)

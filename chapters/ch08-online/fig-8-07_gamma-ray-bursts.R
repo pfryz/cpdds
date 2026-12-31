@@ -20,13 +20,15 @@ panel <- function(file, lo, hi, bottom, top) {
   coarse <- d[d$bin_width_s == 2, ]
   offset <- fine$time_s[1]
   ggplot() + annotate("rect", xmin = lo, xmax = hi, ymin = bottom,
-                      ymax = top, fill = "grey85") +
-    geom_line(aes(time_s - offset, counts_per_s), data = fine) +
+                      ymax = top, fill = "#EBEBEB", colour = "#595959",
+                      linewidth = 0.28) +
+    geom_line(aes(time_s - offset, counts_per_s), data = fine,
+              linewidth = 0.3) +
     geom_line(aes(time_s - offset, counts_per_s), data = coarse,
-              colour = "lightblue", linewidth = 0.8) +
+              colour = "#1677AB", linewidth = 0.85) +
     labs(x = "Time (s)", y = "Counts per second") + theme_book(8)
 }
 fig <- panel("grb_081101167.csv", 20, 25, 600, 1000) /
   panel("grb_081122614.csv", 28, 30, 1500, 2600)
-ggsave(here("output", "figures", "fig-8-07_gamma-ray-bursts.pdf"),
-       fig, width = 4.6063, height = 4.6062, device = book_pdf)
+save_plot(here("output", "figures", "fig-8-07_gamma-ray-bursts.pdf"),
+          fig, width = 4.6063, height = 4.6062)

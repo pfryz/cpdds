@@ -33,8 +33,8 @@ fig <- ggplot(d, aes(time, scan)) + geom_line(linewidth = 0.4) +
   geom_hline(yintercept = cutoff, colour = "red", linetype = 2) +
   coord_cartesian(ylim = c(0, 5)) + labs(x = "Time", y = "|MOSUM|") +
   theme_book(8, minor_grid = FALSE)
-ggsave(here("output", "figures", "fig-3-12_mosum-threshold.pdf"),
-       fig, width = 3.4547, height = 2.3073, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-12_mosum-threshold.pdf"),
+          fig, width = 3.4547, height = 2.3073)
 # Compare the largest peak in each true location's half-spacing window.
 truth <- which(diff(mu) != 0)
 tau <- vapply(truth, function(b) {

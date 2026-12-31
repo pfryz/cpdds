@@ -26,15 +26,18 @@ ci <- tibble(start = bands$rightEndLeftBound, end = bands$rightEndRightBound)
 tau <- which(diff(d$mean) != 0)
 ci$contains_change <- map2_lgl(ci$start, ci$end, ~ any(tau >= .x & tau <= .y))
 fig <- ggplot() +
+  # Outline each interval so its extent does not depend on the pale fill.
   geom_rect(aes(xmin = start, xmax = end, ymin = -Inf, ymax = Inf), data = ci,
-            fill = "steelblue", alpha = 0.15) +
-  geom_vline(xintercept = c(ci$start, ci$end), colour = "steelblue",
-             linewidth = 0.3, alpha = 0.5) +
-  geom_line(aes(index, observed), data = d, colour = "grey") +
-  geom_line(aes(index, mean), data = d, colour = "red") +
+            fill = "#E3ECF4", colour = "#32668F", linewidth = 0.31) +
+  geom_line(aes(index, observed), data = d, colour = "#838383",
+            linewidth = 0.27) +
+  # A narrow white edge separates the step from the observations in print.
+  geom_line(aes(index, mean), data = d, colour = "white", linewidth = 1.18) +
+  geom_line(aes(index, mean), data = d, colour = "#AA0000", linewidth = 0.7) +
+  scale_y_continuous(labels = \(x) sub("^-", "\u2212", x)) +
   labs(x = "Time", y = "Value") + theme_book(8, minor_grid = FALSE)
-ggsave(here("output", "figures", "fig-6-04_smuce-intervals.pdf"),
-       fig, width = 4.1456, height = 3.2721, device = book_pdf)
+save_plot(here("output", "figures", "fig-6-04_smuce-intervals.pdf"),
+          fig, width = 4.1456, height = 3.2721)
 result <- tibble(intervals = nrow(ci), empty = sum(!ci$contains_change))
 write_csv(result, here("output", "results",
           "result-6-07_spurious-intervals.csv"))

@@ -20,9 +20,14 @@ d$approximate <- pmax(0, 2 * log(d$p0) + d$cusum^2)
 fig <- ggplot(d, aes(cusum, colour = factor(p0))) +
   geom_line(aes(y = exact)) +
   geom_line(aes(y = approximate), linetype = "dashed") +
+  # Label the exact curves directly where they are separated.
+  geom_label(aes(y = exact, label = formatC(p0, format = "fg", flag = "#",
+                                         digits = 1, width = 1)),
+             data = d[d$cusum == 5.5, ], size = 1.9, linewidth = 0,
+             label.padding = grid::unit(0.08, "lines"), colour = "black") +
   scale_colour_manual(values = c("0.1" = "black", "0.01" = "red",
-                                  "0.001" = "green", "1e-04" = "blue"),
+                                  "0.001" = "#117634", "1e-04" = "blue"),
                       guide = "none") +
   labs(x = expression(C[tau*j]), y = expression(mLR[tau*j])) + theme_book(8)
-ggsave(here("output", "figures", "fig-7-02_mixture-statistic.pdf"),
-       fig, width = 4.6063, height = 3.0708, device = book_pdf)
+save_plot(here("output", "figures", "fig-7-02_mixture-statistic.pdf"),
+          fig, width = 4.6063, height = 3.0708)

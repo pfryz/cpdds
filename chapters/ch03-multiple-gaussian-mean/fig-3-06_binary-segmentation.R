@@ -26,8 +26,8 @@ wide <- nearby_mean(80)
 narrow <- nearby_mean(20)
 left <- nearby_plot(wide, wide + noise)
 right <- nearby_plot(narrow, narrow + noise)
-ggsave(here("output", "figures", "fig-3-06_binary-segmentation.pdf"),
-       left + right, width = 4.6063, height = 2.8066, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-06_binary-segmentation.pdf"),
+          left + right, width = 4.6063, height = 2.8066)
 wide_peak <- tibble(tau = which.max(abs(cusum_profile(wide + noise))))
 narrow_peak <- tibble(tau = which.max(abs(cusum_profile(narrow + noise))))
 write_csv(wide_peak, here("output", "results", "result-3-05_cusum-global.csv"))

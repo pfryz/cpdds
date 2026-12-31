@@ -61,8 +61,8 @@ threshold <- 0.26
 post <- fit_at_count(threshold)
 l0 <- spike_fit(spike_path(y, FALSE), 12)
 fig <- calcium_panel(y, truth, plain, post) / calcium_panel(y, truth, l0)
-ggsave(here("output", "figures", "fig-4-09_calcium-spikes.pdf"),
-       fig, width = 4.6063, height = 4.6062, device = book_pdf)
+save_plot(here("output", "figures", "fig-4-09_calcium-spikes.pdf"),
+          fig, width = 4.6063, height = 4.6062)
 settings <- tibble(gamma, baseline)
 write_csv(settings, here("output", "results",
           "result-4-09_calcium-decay.csv"))

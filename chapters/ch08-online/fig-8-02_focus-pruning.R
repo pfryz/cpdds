@@ -30,8 +30,12 @@ analyse <- function(tau) {
                   which(slope == right & other$t > tau)), ]
   best$colour <- c("red", "blue")
   plot <- ggplot(other, aes(t, s)) +
-    geom_segment(aes(xend = tau, yend = at), colour = "grey85") +
-    geom_segment(aes(xend = tau, yend = at, colour = colour), data = best) +
+    scale_y_continuous(labels = book_ticks) +
+    geom_segment(aes(xend = tau, yend = at), colour = "#858585",
+                 linewidth = 0.25) +
+    geom_segment(aes(xend = tau, yend = at, colour = colour,
+                     linetype = colour), data = best, linewidth = 0.7) +
+    scale_linetype_manual(values = c(red = 1, blue = 2), guide = "none") +
     geom_line(data = d) + scale_colour_identity() +
     labs(x = "t", y = expression(S[t])) + theme_book(8)
   list(plot = plot, result = tibble(tau, largest_left = left,
@@ -40,8 +44,8 @@ analyse <- function(tau) {
 }
 runs <- map(c(10, 14), analyse)
 fig <- runs[[1]]$plot | runs[[2]]$plot
-ggsave(here("output", "figures", "fig-8-02_focus-pruning.pdf"),
-       fig, width = 4.6063, height = 3.0708, device = book_pdf)
+save_plot(here("output", "figures", "fig-8-02_focus-pruning.pdf"),
+          fig, width = 4.6063, height = 3.0708)
 result <- map(runs, "result") |> list_rbind()
 write_csv(result, here("output", "results",
           "result-8-03_pruned-candidates.csv"))

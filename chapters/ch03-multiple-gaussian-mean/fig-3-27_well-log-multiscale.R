@@ -24,8 +24,8 @@ one <- mosum(x, G = 100, threshold = "custom", threshold.custom = 10)$cpts
 many <- multiscale.bottomUp(x, G = c(25, 50, 100, 200), threshold = "custom",
                            threshold.function = function(G, n, alpha) 10)$cpts
 fig <- well_log_plot(x, one) / well_log_plot(x, many)
-ggsave(here("output", "figures", "fig-3-27_well-log-multiscale.pdf"),
-       fig, width = 4.6063, height = 3.8385, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-27_well-log-multiscale.pdf"),
+          fig, width = 4.6063, height = 3.8385)
 locations <- tibble(tau = sort(union(one, many)),
                     bandwidth_100 = tau %in% one, multiscale = tau %in% many)
 write_csv(locations, here("output", "results", "result-3-60_mosum-missed.csv"))

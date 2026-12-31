@@ -72,6 +72,9 @@ delay_plot <- function(d, grid, limits = NULL, log_y = TRUE) {
                         linetype = "dotted") +
     ggplot2::geom_line(ggplot2::aes(y = mosum / focus)) +
     ggplot2::geom_line(ggplot2::aes(y = page / focus), colour = "red") +
+    # Mark each simulated shift for Page-CUSUM in all four comparisons.
+    ggplot2::geom_point(ggplot2::aes(y = page / focus), colour = "red",
+                        shape = 16, size = 1.1) +
     ggplot2::scale_x_log10() + ggplot2::coord_cartesian(ylim = limits) +
     ggplot2::labs(x = expression(theta[2]), y = "Ratio of ADD") + theme_book(8)
   if (log_y) plot <- plot + ggplot2::scale_y_log10()

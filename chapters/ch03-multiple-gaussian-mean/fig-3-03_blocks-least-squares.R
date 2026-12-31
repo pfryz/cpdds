@@ -69,13 +69,16 @@ if (!file.exists(cache)) {
 }
 draws <- read_csv(cache, show_col_types = FALSE)
 stopifnot(nrow(draws) == 1500, all(table(factor(draws$n, sizes)) == 250))
-left <- ggplot(example, aes(time, x)) + geom_line(colour = "grey") +
-  geom_line(aes(y = mu), linewidth = 0.4) +
-  geom_vline(xintercept = split, colour = "red", linewidth = 0.35) +
+left <- ggplot(example, aes(time, x)) +
+  geom_line(colour = "#777777", linewidth = 0.25) +
+  scale_y_continuous(labels = book_ticks) +
+  geom_line(aes(y = mu), linewidth = 0.7) +
+  geom_vline(xintercept = split, colour = "red", linetype = 2,
+             linewidth = 0.35) +
   labs(x = "i", y = "Value") + theme_book(8, minor_grid = FALSE)
 right <- ggplot(draws, aes(factor(n, sizes), max_error)) +
   geom_boxplot(outlier.size = 0.6) + coord_cartesian(ylim = c(1, 100)) +
   labs(x = "n", y = expression(max[j] * "|" * tau[j]^0 - hat(tau)[j] * "|")) +
   theme_book(8, minor_grid = FALSE)
-ggsave(here("output", "figures", "fig-3-03_blocks-least-squares.pdf"),
-       left + right, width = 4.6063, height = 2.8066, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-03_blocks-least-squares.pdf"),
+          left + right, width = 4.6063, height = 2.8066)

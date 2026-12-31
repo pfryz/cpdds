@@ -67,7 +67,7 @@ panel <- function(values, label) {
     theme(legend.position = "none")
 }
 fig <- panel(curve$power, "Power") + panel(curve$mae_all, "Accuracy")
-ggsave(here("output", "figures", "fig-2-14_ar-power.pdf"),
-       fig, width = 4.6063, height = 3.0708, device = book_pdf)
+save_plot(here("output", "figures", "fig-2-14_ar-power.pdf"),
+          fig, width = 4.6063, height = 3.0708)
 write_csv(curve, here("output", "results", "result-2-29_ar-crossover.csv"))
 print(curve, n = nrow(curve))

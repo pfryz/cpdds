@@ -35,6 +35,7 @@ scan_panel <- function(i) {
   d <- tibble(time = seq_len(n), stat = fits[[i]]$stat,
               signal = noiseless[[i]]$stat)
   p <- ggplot(d, aes(time, stat)) + geom_line() +
+    scale_y_continuous(labels = book_ticks) +
     geom_line(aes(y = signal), colour = "red", linetype = 2) +
     geom_hline(yintercept = 4, colour = "blue") +
     labs(x = "Time", y = "MOSUM") + theme_book(8, minor_grid = FALSE)
@@ -48,8 +49,8 @@ scan_panel <- function(i) {
 }
 panels <- c(map2(x, means, signal_panel), map(1:2, scan_panel))
 fig <- wrap_plots(panels, ncol = 2)
-ggsave(here("output", "figures", "fig-3-09_mosum-statistic.pdf"),
-       fig, width = 4.6063, height = 4.6062, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-09_mosum-statistic.pdf"),
+          fig, width = 4.6063, height = 4.6062)
 single <- tibble(tau = which.max(noiseless[[1]]$stat))
 merged <- tibble(tau = which.max(fits[[2]]$stat))
 runs <- rle(fits[[2]]$stat > 4)

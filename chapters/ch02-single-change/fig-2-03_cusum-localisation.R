@@ -38,7 +38,9 @@ for (i in seq_len(nrow(design))) {
     keep <- if (local) (tau - 25):(tau + 25) else k
     scale <- if (local) 1 else n
     ggplot(filter(draws, k %in% keep), aes(k / scale, contrast)) +
-      geom_line(aes(group = id), colour = "grey85", linewidth = 0.25) +
+      geom_line(aes(group = id), colour = "#858585", linewidth = 0.18) +
+      geom_line(data = filter(expected, k %in% keep), colour = "white",
+                linewidth = 1.05) +
       geom_line(data = filter(expected, k %in% keep), linewidth = 0.7) +
       coord_cartesian(ylim = c(0, 12)) +
       labs(x = if (local) "Time" else "Rescaled time", y = "CUSUM") +
@@ -53,9 +55,8 @@ for (i in seq_len(nrow(design))) {
   theme_book(6.6, minor_grid = FALSE)
   panels <- c(panels, list(make_trace(FALSE), make_trace(TRUE), histogram))
 }
-ggsave(here("output", "figures", "fig-2-03_cusum-localisation.pdf"),
-       wrap_plots(panels, ncol = 3), width = 4.6063, height = 4.6061,
-       device = book_pdf)
+save_plot(here("output", "figures", "fig-2-03_cusum-localisation.pdf"),
+          wrap_plots(panels, ncol = 3), width = 4.6063, height = 4.6061)
 scaling <- tibble(jump_ratio = 0.5, error_ratio = 1 / jump_ratio^2)
 write_csv(scaling,
           here("output", "results", "result-2-04_jump-location-scaling.csv"))

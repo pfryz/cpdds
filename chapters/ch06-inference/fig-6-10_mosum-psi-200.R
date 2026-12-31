@@ -26,12 +26,15 @@ source(here("R", "mosum_inference.R"))
 cache <- here("output", "results", "fig-6-10_selective-fit.csv")
 s <- mosum_example(200, cache)
 top <- ggplot(s$d, aes(time)) + geom_line(aes(y = y)) +
-  geom_line(aes(y = mu), colour = "red") + labs(x = NULL, y = "Data") +
+  scale_y_continuous(labels = book_ticks) +
+  geom_line(aes(y = mu), colour = "white", linewidth = 1.18) +
+  geom_line(aes(y = mu), colour = "#AA0000", linewidth = 0.7) +
+  labs(x = NULL, y = "Data") +
   theme_book(8, minor_grid = FALSE)
 fig <- top / pvalue_panel(s, FALSE, 1e-10, 1) /
   pvalue_panel(s, TRUE, 1e-8, 200)
-ggsave(here("output", "figures", "fig-6-10_mosum-psi-200.pdf"),
-       fig, width = 4.1456, height = 5.5272, device = book_pdf)
+save_plot(here("output", "figures", "fig-6-10_mosum-psi-200.pdf"),
+          fig, width = 4.1456, height = 5.5272)
 selected <- tibble(changes = nrow(s$selected),
                    p_values = sum(is.finite(s$selected$p)))
 write_csv(selected, here("output", "results",

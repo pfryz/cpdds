@@ -37,13 +37,16 @@ histogram <- function(split) {
     filter(!is.na(location))
   ggplot(d, aes(location)) +
     geom_histogram(data = filter(d, law == "Student"), bins = 40,
-                   colour = "black", fill = "lightblue", linewidth = 0.25) +
+                   colour = "black", fill = "#28789E", linewidth = 0.25) +
     geom_histogram(data = filter(d, law == "Gaussian"), bins = 40,
                    colour = "black", fill = "pink", linewidth = 0.25) +
+    stat_bin(data = filter(d, law == "Gaussian"), bins = 40, geom = "point",
+             aes(y = after_stat(ifelse(count > 0, count, NA_real_))),
+             size = 0.55, na.rm = TRUE) +
     coord_cartesian(ylim = c(0, 2000)) +
     labs(x = expression(hat(tau)), y = "Count") +
   theme_book(8, minor_grid = FALSE)
 }
 fig <- histogram(splits$full) + histogram(splits$trimmed)
-ggsave(here("output", "figures", "fig-2-09_heavy-tails.pdf"),
-       fig, width = 4.6063, height = 3.0708, device = book_pdf)
+save_plot(here("output", "figures", "fig-2-09_heavy-tails.pdf"),
+          fig, width = 4.6063, height = 3.0708)

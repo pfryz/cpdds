@@ -5,3 +5,4 @@ _inputs/
 .DS_Store
 /data/calcium.csv
 /outputs/book-alignment/
+.venv/

@@ -38,5 +38,5 @@ right <- ggplot(tibble(k, cost = conditional - min(conditional)),
   geom_hline(yintercept = penalty, colour = "red") +
   labs(x = "Most Recent Change", y = "Conditional Cost") +
   theme_book(8, minor_grid = FALSE)
-ggsave(here("output", "figures", "fig-3-05_pruning.pdf"),
-       left + right, width = 4.6063, height = 3.0708, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-05_pruning.pdf"),
+          left + right, width = 4.6063, height = 3.0708)

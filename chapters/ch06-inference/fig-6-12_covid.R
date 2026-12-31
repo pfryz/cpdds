@@ -29,8 +29,8 @@ fig <- ggplot(d, aes(date, y)) + nsp_bands(result$start, result$end) +
   scale_x_date(date_labels = "%b %Y", date_breaks = "1 month") +
   labs(x = "Date", y = "Cases (Anscombe-transformed)") +
   theme_book(8, minor_grid = FALSE)
-ggsave(here("output", "figures", "fig-6-12_covid.pdf"),
-       fig, width = 4.6063, height = 3.6358, device = book_pdf)
+save_plot(here("output", "figures", "fig-6-12_covid.pdf"),
+          fig, width = 4.6063, height = 3.6358)
 write_csv(result, here("output", "results",
           "result-6-17_covid-intervals.csv"))
 print(result)

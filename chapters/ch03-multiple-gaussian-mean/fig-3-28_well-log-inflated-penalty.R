@@ -25,5 +25,5 @@ sigma_sq <- mean(residual^2)
 fit <- cpt.mean(x, method = "PELT", penalty = "Manual",
                 pen.value = 2 * inflation * sigma_sq * log(length(x)))
 fig <- well_log_plot(x, cpts(fit))
-ggsave(here("output", "figures", "fig-3-28_well-log-inflated-penalty.pdf"),
-       fig, width = 4.6063, height = 2.6870, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-28_well-log-inflated-penalty.pdf"),
+          fig, width = 4.6063, height = 2.6870)

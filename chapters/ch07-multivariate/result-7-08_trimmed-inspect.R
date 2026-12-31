@@ -29,8 +29,7 @@ result <- tibble(count = nrow(d), at_300 = score[which(d$truth == 300)],
                  location_500 = d$tau[which(d$truth == 500)],
                  false_min = min(score[!matched]),
                  false_max = max(score[!matched]),
-                 above_weaker = sum(score[!matched] > min(score[matched])),
-                 above_printed = sum(score[!matched] > 13.4))
+                 above_weaker = sum(score[!matched] > min(score[matched])))
 write_csv(result, here("output", "results",
           "result-7-08_trimmed-inspect.csv"))
 print(result)

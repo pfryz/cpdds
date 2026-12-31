@@ -20,5 +20,5 @@ x <- clean_well_log()
 fit <- cpt.mean(x, method = "PELT", penalty = "Manual", pen.value = 0,
                 minseglen = 200)
 fig <- well_log_plot(x, cpts(fit), points = FALSE, line_type = 1)
-ggsave(here("output", "figures", "fig-3-19_well-log-minimum-length.pdf"),
-       fig, width = 4.6063, height = 2.9960, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-19_well-log-minimum-length.pdf"),
+          fig, width = 4.6063, height = 2.9960)

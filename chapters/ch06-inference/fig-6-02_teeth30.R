@@ -14,8 +14,12 @@ source(here("R", "theme_book.R"))
 source(here("R", "smuce.R"))
 
 d <- teeth30_data()
-fig <- ggplot(d, aes(index)) + geom_line(aes(y = observed), colour = "grey") +
-  geom_line(aes(y = mean), colour = "red") + labs(x = "Time", y = "Value") +
+fig <- ggplot(d, aes(index)) +
+  scale_y_continuous(labels = book_ticks) +
+  geom_line(aes(y = observed), colour = "#838383", linewidth = 0.27) +
+  geom_line(aes(y = mean), colour = "white", linewidth = 1.18) +
+  geom_line(aes(y = mean), colour = "#AA0000", linewidth = 0.7) +
+  labs(x = "Time", y = "Value") +
   theme_book(8, minor_grid = FALSE)
-ggsave(here("output", "figures", "fig-6-02_teeth30.pdf"),
-       fig, width = 4.1456, height = 3.2721, device = book_pdf)
+save_plot(here("output", "figures", "fig-6-02_teeth30.pdf"),
+          fig, width = 4.1456, height = 3.2721)

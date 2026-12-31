@@ -49,14 +49,15 @@ bias <- draws |>
             relative_bias = mean_estimate / first(jump) - 1,
             .by = c(scenario, n, jump))
 fig <- ggplot(draws, aes(estimate, after_stat(density))) +
+  scale_x_continuous(labels = book_ticks) +
   geom_histogram(bins = 50, colour = "black", fill = "white", linewidth = 0.2) +
   geom_vline(data = bias, aes(xintercept = jump), colour = "red") +
   facet_wrap(vars(scenario), nrow = 1, scales = "fixed") +
-  labs(x = expression(hat(Delta)), y = NULL) +
+  labs(x = expression(hat(Delta)^"*"), y = NULL) +
   theme_book(8, minor_grid = FALSE) +
   theme(strip.text = element_blank())
-ggsave(here("output", "figures", "fig-2-04_jump-bias.pdf"),
-       fig, width = 4.6063, height = 3.0708, device = book_pdf)
+save_plot(here("output", "figures", "fig-2-04_jump-bias.pdf"),
+          fig, width = 4.6063, height = 3.0708)
 write_csv(power, here("output", "results", "result-2-05_detection-power.csv"))
 write_csv(bias, here("output", "results", "result-2-08_jump-bias.csv"))
 print(power)

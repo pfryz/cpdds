@@ -24,6 +24,5 @@ fig <- ggplot(rates, aes(date, usd_per_eur)) +
   theme_book(base_size = 6.6) +
   theme(panel.grid.minor = element_blank(),
         panel.grid.major = element_line(linewidth = 0.165, colour = "grey85"))
-ggsave(here("output", "figures", "fig-1-07_eurusd.pdf"), fig,
-       width = 4.2888, height = 2.9166, units = "in", device = book_pdf,
-       create.dir = TRUE)
+save_plot(here("output", "figures", "fig-1-07_eurusd.pdf"), fig,
+          width = 4.2888, height = 2.9166)

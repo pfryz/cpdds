@@ -58,10 +58,12 @@ thresholds <- thresholds |>
 left <- ggplot(thresholds, aes(n, threshold, linetype = method,
                                colour = factor(probability))) +
   geom_line(linewidth = 0.35) +
+  geom_point(aes(shape = factor(probability)), size = 1.15) +
+  scale_shape_manual(values = c(15, 16, 17)) +
   geom_line(data = tibble(n = sizes), aes(n, 2 * log(n)), inherit.aes = FALSE,
-            colour = "lightblue", linewidth = 0.35) +
+            colour = "#1677AB", linewidth = 0.65, linetype = "dotdash") +
   scale_linetype_manual(values = c(simulated = 1, gumbel = 2, yao = 3)) +
-  scale_colour_manual(values = c("black", "red", "green")) +
+  scale_colour_manual(values = c("black", "red", "#117634")) +
   scale_x_log10() + coord_cartesian(ylim = c(0, 35)) +
   labs(x = "n", y = "Threshold") + theme_book(8, minor_grid = FALSE) +
   theme(legend.position = "none")
@@ -73,5 +75,5 @@ right <- ggplot(locations, aes(split / n, after_stat(density))) +
                  linewidth = 0.25) +
   labs(x = "Proportion along time series", y = "Density") +
   theme_book(8, minor_grid = FALSE)
-ggsave(here("output", "figures", "fig-2-01_null-thresholds.pdf"), left + right,
-       width = 4.1456, height = 2.7636, device = book_pdf, create.dir = TRUE)
+save_plot(here("output", "figures", "fig-2-01_null-thresholds.pdf"),
+          left + right, width = 4.1456, height = 2.7636)

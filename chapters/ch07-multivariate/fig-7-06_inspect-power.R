@@ -78,9 +78,12 @@ if (nrow(results) < length(sparsity) * length(multiples)) {
 stopifnot(nrow(results) == 50L, !anyDuplicated(results[c("d", "multiple")]),
           all(results$power_lo < 0.5), all(results$power_hi >= 0.5))
 fig <- ggplot(results, aes(d, eta, colour = factor(multiple))) +
-  geom_line() + scale_x_log10() +
-  scale_colour_manual(values = c("black", "red", "green", "darkblue",
-                                  "lightblue"), guide = "none") +
+  geom_line(aes(linetype = factor(multiple))) +
+  scale_linetype_manual(values = c("solid", "44", "13", "72", "4212"),
+                        guide = "none") +
+  scale_x_log10() +
+  scale_colour_manual(values = c("black", "red", "#117634", "darkblue",
+                                  "#1677AB"), guide = "none") +
   labs(x = "d", y = expression(eta)) + theme_book(8)
-ggsave(here("output", "figures", "fig-7-06_inspect-power.pdf"),
-       fig, width = 4.1456, height = 2.7636, device = book_pdf)
+save_plot(here("output", "figures", "fig-7-06_inspect-power.pdf"),
+          fig, width = 4.1456, height = 2.7636)

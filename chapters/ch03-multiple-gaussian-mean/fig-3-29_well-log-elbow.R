@@ -40,17 +40,18 @@ counts <- seq(min(optimal$n), max(optimal$n))
 wbs <- tibble(n = counts,
               rss = map_dbl(n, function(k) segment_rss(x, head(path, k))))
 fig <- ggplot(wbs, aes(n, rss / sigma_sq)) +
-  geom_line(colour = "red", linewidth = 0.9) +
-  geom_line(data = optimal, linewidth = 0.5) +
+  geom_line(data = optimal, linewidth = 0.6) +
+  geom_line(colour = "red", linewidth = 0.3) +
+  geom_point(colour = "red", shape = 17, size = 1.1) +
   labs(x = "N", y = "RSS") + theme_book(8, minor_grid = FALSE)
-ggsave(here("output", "figures", "fig-3-29_well-log-elbow.pdf"),
-       fig, width = 3.6851, height = 2.4567, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-29_well-log-elbow.pdf"),
+          fig, width = 3.6851, height = 2.4567)
 # The manuscript selects the elbow visually at eleven changes.
 chosen <- splits[[match(11L, optimal$n)]]
 wbs_chosen <- sort(head(path, length(chosen)))
 fit_plot <- well_log_plot(x, chosen)
-ggsave(here("output", "figures", "fig-3-30_well-log-eleven.pdf"),
-       fit_plot, width = 4.6063, height = 2.6870, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-30_well-log-eleven.pdf"),
+          fit_plot, width = 4.6063, height = 2.6870)
 comparison <- tibble(optimal = sort(chosen), wbs = wbs_chosen,
                      difference = wbs - optimal)
 write_csv(comparison, here("output", "results", "result-3-61_elbow-count.csv"))

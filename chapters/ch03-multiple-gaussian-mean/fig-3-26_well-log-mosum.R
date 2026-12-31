@@ -28,11 +28,15 @@ long <- mosum(x, G = 200)$cpts
 poor <- long[7]
 edges <- long[c(11, 12)]
 bottom <- well_log_plot(x, long) +
-  geom_vline(xintercept = poor, colour = "blue", linetype = 2) +
-  geom_vline(xintercept = edges, colour = "green", linetype = 2)
+  geom_vline(xintercept = poor, colour = "blue", linetype = 2,
+             linewidth = 0.6) +
+  geom_vline(xintercept = edges, colour = "#117634", linetype = 2) +
+  annotate("point", x = poor, y = min(x), shape = 17, colour = "blue") +
+  annotate("point", x = edges, y = max(x), shape = 25, fill = "#117634",
+           colour = "#117634")
 fig <- well_log_plot(x, short) / bottom
-ggsave(here("output", "figures", "fig-3-26_well-log-mosum.pdf"),
-       fig, width = 4.6063, height = 3.8385, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-26_well-log-mosum.pdf"),
+          fig, width = 4.6063, height = 3.8385)
 locations <- tibble(tau = long, spacing = c(NA_integer_, diff(long)),
                     flagged_location = long == poor,
                       marked_edge = long %in% edges)

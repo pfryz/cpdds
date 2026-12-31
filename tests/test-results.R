@@ -65,10 +65,28 @@ cutoffs <- grid$threshold[which(abs(grid$best_vr - best) < 1e-10)]
 stopifnot(round(best, 2) == 7.44, length(cutoffs) == 3L,
           all(round(cutoffs, 2) == c(0.29, 0.30, 0.31)))
 
-# Section 7.5.2 counts all exceedances, including the estimate at 302.
+# Section 7.5.2. Check the printed values directly on the untrimmed tree.
 fits <- read_table("output/results/fig-7-07_inspect-fits.csv")
-above <- fits$method == "untrimmed" & fits$score > 13.4
-stopifnot(identical(sort(fits$tau[above]), c(85, 86, 302, 503, 516)))
+d <- fits[fits$method == "untrimmed", ]
+near_300 <- abs(d$tau - 300) <= 20
+near_500 <- abs(d$tau - 500) <= 20
+outside <- d[!near_300 & !near_500, ]
+top <- outside[order(-outside$score)[1:2], ]
+top <- top[order(top$tau), ]
+peak <- d[near_300, ]
+peak <- peak[which.max(peak$score), ]
+stopifnot(identical(top$tau, c(85, 86)),
+          all(round(top$score, 2) == c(21.12, 21.46)),
+          peak$tau == 302, round(peak$score, 2) == 14.63,
+          all(top$score > peak$score))
+
+# A threshold above both false scores can keep exactly the root at 503.
+# No descendant can survive if its parent is pruned.
+root <- d[d$depth == 1, ]
+stopifnot(nrow(root) == 1L, root$tau == 503,
+          root$score > max(top$score),
+          all(d$score[d$depth == 2] < root$score),
+          all(d$score[near_300] < max(top$score)))
 
 cat(length(current), "comparisons passed for", length(unique(expected$id)),
     "book results.\n")

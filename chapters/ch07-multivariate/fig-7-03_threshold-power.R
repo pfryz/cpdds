@@ -40,14 +40,19 @@ panel <- function(d, heterogeneous) {
     rates <- colMeans(sweep(score, 2, critical, ">"))
     tibble(eta, method = names(rates), power = unname(rates))
   }) |> list_rbind()
-  ggplot(power, aes(eta, power, colour = method)) + geom_line() +
+  ggplot(power, aes(eta, power, colour = method, linetype = method)) +
+    geom_line(aes(linewidth = method)) +
+    scale_linewidth_manual(values = c(mixture = 0.4, sbs = 0.5, subset = 0.75),
+                           guide = "none") +
+    scale_linetype_manual(values = c(mixture = 1, sbs = 2, subset = 3),
+                          guide = "none") +
     scale_colour_manual(values = c(mixture = "black", sbs = "red",
-                                    subset = "green"), guide = "none") +
+                                    subset = "#117634"), guide = "none") +
     labs(x = expression(eta), y = "Power", title = paste("d =", d)) +
     theme_book(8)
 }
 sizes <- c(2, 5, 25)
 plots <- c(map(sizes, panel, FALSE), map(sizes, panel, TRUE))
 fig <- wrap_plots(plots, nrow = 2)
-ggsave(here("output", "figures", "fig-7-03_threshold-power.pdf"),
-       fig, width = 4.6063, height = 3.8385, device = book_pdf)
+save_plot(here("output", "figures", "fig-7-03_threshold-power.pdf"),
+          fig, width = 4.6063, height = 3.8385)

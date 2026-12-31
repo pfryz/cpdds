@@ -46,15 +46,17 @@ curve <- tibble(jump = (1:100) / 100,
                 bound = pchisq(threshold, 1, ncp = 1000 * jump^2 / 4,
                                lower.tail = FALSE))
 left <- ggplot(thresholds, aes(proportion, cutoff, colour = factor(n))) +
-  geom_line() + scale_colour_manual(values = c("black", "red", "green")) +
+  geom_line(aes(linetype = factor(n))) +
+  scale_linetype_manual(values = c("solid", "dashed", "dotted")) +
+  scale_colour_manual(values = c("black", "red", "#117634")) +
   labs(x = "Minimum segment proportion", y = "Threshold") +
   coord_cartesian(ylim = c(0, 15.2)) + theme_book(8, minor_grid = FALSE) +
   theme(legend.position = "none")
 right <- ggplot(curve, aes(jump, bound)) + geom_line() +
   labs(x = "Size of change in mean", y = "Power") +
   theme_book(8, minor_grid = FALSE)
-ggsave(here("output", "figures", "fig-2-02_minimum-length.pdf"),
-       left + right, width = 4.1456, height = 2.7636, device = book_pdf)
+save_plot(here("output", "figures", "fig-2-02_minimum-length.pdf"),
+          left + right, width = 4.1456, height = 2.7636)
 
 # Fixed noncentrality requires n times the squared jump to stay constant.
 scaling <- tibble(jump_ratio = 0.5, sample_size_ratio = 1 / jump_ratio^2)

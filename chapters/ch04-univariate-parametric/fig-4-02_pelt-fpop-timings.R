@@ -55,10 +55,12 @@ runs <- read_csv(cache, show_col_types = FALSE)
 times <- summarise(runs, seconds = mean(seconds), .by = c(n, method, design))
 print(times, n = Inf)
 fig <- ggplot(times, aes(n, seconds, colour = method, linetype = design)) +
-  geom_line() + scale_x_log10() + scale_y_log10() +
+  geom_line() +
+  geom_point(data = filter(times, method == "FPOP"), size = 1.25, shape = 16) +
+  scale_x_log10() + scale_y_log10(labels = book_ticks) +
   scale_colour_manual(values = c(FPOP = "red", PELT = "black")) +
   scale_linetype_manual(values = c(constant = "solid", staircase = "dashed")) +
   labs(x = "n", y = "Elapsed time (sec)") + theme_book() +
   theme(legend.position = "none")
-ggsave(here("output", "figures", "fig-4-02_pelt-fpop-timings.pdf"),
-       fig, width = 4.6063, height = 3.0708, device = book_pdf)
+save_plot(here("output", "figures", "fig-4-02_pelt-fpop-timings.pdf"),
+          fig, width = 4.6063, height = 3.0708)

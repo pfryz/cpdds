@@ -24,8 +24,8 @@ data <- read_csv(here("data", "multiscale.csv"), show_col_types = FALSE)
 easy <- sdll_panels(data$easy, data$mean)
 difficult <- sdll_panels(data$difficult, data$mean)
 fig <- wrap_plots(c(easy$plots, difficult$plots), ncol = 2)
-ggsave(here("output", "figures", "fig-3-16_sdll-multiscale.pdf"),
-       fig, width = 4.6063, height = 4.4681, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-16_sdll-multiscale.pdf"),
+          fig, width = 4.6063, height = 4.4681)
 counts <- tibble(design = c("easy", "difficult"),
                  selected = c(easy$selected, difficult$selected),
                  shortfall = c(easy$shortfall, difficult$shortfall))

@@ -25,14 +25,15 @@ scan <- function(start) {
 wide <- scan(1)
 narrow <- scan(71)
 fig <- ggplot(tibble(time = seq_along(x), x), aes(time, x)) +
+  scale_y_continuous(labels = book_ticks) +
   geom_line(linewidth = 0.35) +
-  geom_line(data = wide, aes(b, value), colour = "blue", linewidth = 0.4) +
-  geom_line(data = narrow, aes(b, value), colour = "red", linewidth = 0.4) +
+  geom_line(data = wide, aes(b, value), colour = "blue", linetype = 2) +
+  geom_line(data = narrow, aes(b, value), colour = "red", linetype = 3) +
   geom_vline(xintercept = 80, colour = "brown", linetype = 2) +
   coord_cartesian(ylim = c(-2.5, 6)) + labs(x = "Time", y = "Value") +
   theme_book(8, minor_grid = FALSE)
-ggsave(here("output", "figures", "fig-3-13_isolate-detect.pdf"),
-       fig, width = 3.4547, height = 2.3073, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-13_isolate-detect.pdf"),
+          fig, width = 3.4547, height = 2.3073)
 peak <- wide[which.max(wide$value), ]
 write_csv(peak, here("output", "results", "result-3-17_isolate-location.csv"))
 print(peak)

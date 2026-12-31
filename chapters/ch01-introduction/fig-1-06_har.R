@@ -27,12 +27,14 @@ features <- har |>
 fig <- ggplot(features, aes(time, value)) +
   geom_point(size = 0.96, stroke = 0.3) +
   facet_wrap(vars(feature), ncol = 1, scales = "free_y") +
-  scale_y_continuous(guide = guide_axis(check.overlap = TRUE)) +
+  scale_y_continuous(labels = book_ticks,
+                     guide = guide_axis(check.overlap = TRUE)) +
   labs(x = NULL, y = "Value") +
-  theme_book(base_size = 6.6)
-ggsave(here("output", "figures", "fig-1-06_har.pdf"), fig,
-       width = 4.5303, height = 5.0982, units = "in", device = book_pdf,
-       create.dir = TRUE)
+  theme_book(base_size = 6.6) +
+  theme(axis.text.y = element_text(size = 5),
+        strip.text = element_text(margin = margin(t = 1.5, b = 1.5)))
+save_plot(here("output", "figures", "fig-1-06_har.pdf"), fig,
+          width = 4.5303, height = 5.0982)
 
 activities <- summarise(har, distinct_activities = n_distinct(activity))
 dir.create(here("output", "results"), recursive = TRUE, showWarnings = FALSE)

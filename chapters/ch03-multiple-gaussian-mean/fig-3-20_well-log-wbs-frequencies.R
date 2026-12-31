@@ -40,13 +40,13 @@ frequency <- tabulate(runs$tau[!is.na(runs$tau)], nbins = n - 1) / 1000
 d <- tibble(tau = seq_along(frequency), proportion = frequency)
 fig <- ggplot(d, aes(tau, proportion)) +
   geom_segment(aes(xend = tau, y = 0, yend = proportion),
-               colour = "steelblue", alpha = 0.7, linewidth = 0.25) +
+               colour = "steelblue", linewidth = 0.25) +
   geom_point(data = tibble(tau = deterministic, proportion = 0.5), shape = 6,
              colour = "red", size = 1.6) +
   labs(x = "Possible change-point location", y = "Detection proportion") +
   theme_book(8, minor_grid = FALSE)
-ggsave(here("output", "figures", "fig-3-20_well-log-wbs-frequencies.pdf"),
-       fig, width = 4.6063, height = 2.9960, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-20_well-log-wbs-frequencies.pdf"),
+          fig, width = 4.6063, height = 2.9960)
 counts <- tibble(systematic = length(deterministic),
   random_mean = sum(frequency))
 write_csv(counts, file.path(folder, "result-3-37_wbs-frequency.csv"))

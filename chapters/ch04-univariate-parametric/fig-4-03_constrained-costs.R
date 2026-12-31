@@ -24,8 +24,9 @@ cost <- map_dbl(theta, function(b) min(q$a * (b - q$mu)^2 + q$cost))
 minimum_jump <- map_dbl(theta, function(b) min(cost[abs(theta - b) >= 0.5]))
 d <- tibble(theta, cost, increasing = cummin(cost), minimum_jump)
 base <- ggplot(d, aes(theta, cost)) + geom_line(linewidth = 0.8) +
+  scale_x_continuous(labels = book_ticks) +
   labs(x = expression(theta), y = NULL) + theme_book(8, minor_grid = FALSE)
-fig <- (base + geom_line(aes(y = increasing), colour = "red")) |
-  (base + geom_line(aes(y = minimum_jump), colour = "blue"))
-ggsave(here("output", "figures", "fig-4-03_constrained-costs.pdf"),
-       fig, width = 4.6063, height = 3.0708, device = book_pdf)
+fig <- (base + geom_line(aes(y = increasing), colour = "red", linetype = 2)) |
+  (base + geom_line(aes(y = minimum_jump), colour = "blue", linetype = 2))
+save_plot(here("output", "figures", "fig-4-03_constrained-costs.pdf"),
+          fig, width = 4.6063, height = 3.0708)

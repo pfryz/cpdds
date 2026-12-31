@@ -36,13 +36,13 @@ lines <- tibble(changes = counts, from = cost + 5 * counts,
 fig <- ggplot(lines) +
   geom_segment(aes(x = 5, xend = 25, y = from, yend = to,
                    colour = changes %% 2 == 0), linewidth = 0.6) +
-  scale_colour_manual(values = c("grey", "black"), guide = "none") +
-  geom_vline(xintercept = first, colour = "red", linetype = 3) +
+  scale_colour_manual(values = c("#777777", "black"), guide = "none") +
+  geom_vline(xintercept = first, colour = "red", linetype = 2) +
   geom_vline(xintercept = later, colour = "blue", linetype = 3) +
   geom_text(aes(x = 25, y = to - 2, label = changes), size = 2) +
   labs(x = "Penalty", y = "Penalised Cost") + theme_book(7, minor_grid = FALSE)
-ggsave(here("output", "figures", "fig-3-04_crops.pdf"),
-       fig, width = 3.6851, height = 2.4567, device = book_pdf)
+save_plot(here("output", "figures", "fig-3-04_crops.pdf"),
+          fig, width = 3.6851, height = 2.4567)
 penalty <- c(5, 25, first)
 endpoints <- tibble(penalty, changes = vapply(penalty, function(p) {
   counts[which.min(cost + p * counts)]

@@ -33,12 +33,18 @@ half_power <- function(p, d) {
 }
 curves <- pmap(design, half_power) |> list_rbind() |>
   pivot_longer(c(sum, maximum), names_to = "test", values_to = "mu")
+# A full set of points overlaps on the log scale. Mark a spaced subset.
+marks <- filter(curves, p %in% c(2, 5, 10, 25, 50, 100, 250, 500, 1000,
+                                 2000, 5000, 10000))
 fig <- ggplot(curves, aes(p, mu, colour = factor(d), linetype = test)) +
-  geom_line() + scale_x_log10() +
+  geom_line(linewidth = 0.4) +
+  geom_point(aes(shape = factor(d)), data = marks, size = 1.1) +
+  scale_shape_manual(values = c(15, 16, 17, 18, 4), guide = "none") +
+  scale_x_log10() +
   scale_linetype_manual(values = c(sum = "solid", maximum = "dashed")) +
-  scale_colour_manual(values = c("black", "red", "green", "darkblue",
-                                  "lightblue")) +
+  scale_colour_manual(values = c("black", "red", "#117634", "darkblue",
+                                  "#1677AB")) +
   guides(colour = "none", linetype = "none") +
   labs(x = expression(p), y = expression(mu)) + theme_book(8)
-ggsave(here("output", "figures", "fig-7-01_sparse-dense.pdf"),
-       fig, width = 4.6063, height = 3.0708, device = book_pdf)
+save_plot(here("output", "figures", "fig-7-01_sparse-dense.pdf"),
+          fig, width = 4.6063, height = 3.0708)
