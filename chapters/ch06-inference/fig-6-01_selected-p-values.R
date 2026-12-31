@@ -26,11 +26,11 @@ p <- map_dbl(seq_len(1000), function(i) {
 })
 values <- tibble(p = p[!is.na(p)])
 fig <- ggplot(values, aes(p)) +
-  geom_histogram(breaks = seq(0, 1, 0.05), fill = "grey70", colour = "white",
+  geom_histogram(breaks = seq(0, 1, 0.05), fill = "#737373", colour = "white",
                  linewidth = 0.3) +
   labs(x = "p-value", y = "Frequency") + theme_book(8, minor_grid = FALSE)
-ggsave(here("output", "figures", "fig-6-01_selected-p-values.pdf"),
-       fig, width = 4.1456, height = 3.2721, device = book_pdf)
+save_plot(here("output", "figures", "fig-6-01_selected-p-values.pdf"),
+          fig, width = 4.1456, height = 3.2721)
 result <- tibble(trials = length(p), recorded = nrow(values))
 write_csv(result, here("output", "results",
           "result-6-01_valid-tests.csv"))

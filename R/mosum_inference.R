@@ -42,11 +42,13 @@ pvalue_panel <- function(s, adjusted, floor, ceiling) {
   label <- if (adjusted) "Corrected p-values" else "Raw p-values"
   ggplot2::ggplot(scan, ggplot2::aes(tau, p)) +
     ggplot2::geom_rect(ggplot2::aes(xmin = lo, xmax = hi, ymin = bottom,
-                                    ymax = top), fill = "grey85", data = box,
+                                    ymax = top), fill = "#EFEFEF", data = box,
+                       colour = "#737373", linewidth = 0.2,
                        inherit.aes = FALSE) +
     ggplot2::geom_vline(xintercept = s$truth, linetype = 2, colour = "red") +
     ggplot2::geom_line() + ggplot2::geom_point(data = pts, colour = "blue") +
     ggplot2::geom_hline(yintercept = 0.05, linetype = 2) +
-    ggplot2::scale_y_log10() + ggplot2::labs(x = NULL, y = label) +
+    ggplot2::scale_y_log10(labels = book_ticks) +
+    ggplot2::labs(x = NULL, y = label) +
     theme_book(8, minor_grid = FALSE)
 }

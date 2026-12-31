@@ -34,9 +34,10 @@ analyse <- function(overlap, title) {
   coverage <- tibble(truth, covering_intervals = count, intervals = nrow(ci),
                      covered = sum(count > 0), missed = sum(count == 0))
   plot <- ggplot(d, aes(index, x)) + nsp_bands(ci$starts, ci$ends) +
-    geom_line(colour = "grey75", linewidth = 0.3) +
+    scale_y_continuous(labels = book_ticks) +
+    geom_line(colour = "#777777", linewidth = 0.3) +
     geom_vline(xintercept = truth, colour = "blue", linewidth = 0.4,
-               alpha = 0.6) +
+               linetype = 2) +
     labs(x = "Time", y = expression(X[i]), title = title) +
     theme_book(8, minor_grid = FALSE)
   list(plot = plot, coverage = coverage)
@@ -44,8 +45,8 @@ analyse <- function(overlap, title) {
 no <- analyse(FALSE, "No overlap")
 yes <- analyse(TRUE, "With overlap")
 fig <- no$plot / yes$plot
-ggsave(here("output", "figures", "fig-6-13_nsp-overlap.pdf"),
-       fig, width = 4.1456, height = 4.7790, device = book_pdf)
+save_plot(here("output", "figures", "fig-6-13_nsp-overlap.pdf"),
+          fig, width = 4.1456, height = 4.7790)
 write_csv(no$coverage, here("output", "results",
           "result-6-18_blocks-no-overlap.csv"))
 print(no$coverage)

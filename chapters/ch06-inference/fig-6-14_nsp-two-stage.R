@@ -89,12 +89,13 @@ panel <- function(d, title) {
     labs(x = "Interval index", y = "Length", title = title) +
     theme_book(8, minor_grid = FALSE)
 }
-signal <- ggplot(d, aes(index, x)) + geom_line(colour = "grey60") +
+signal <- ggplot(d, aes(index, x)) + geom_line(colour = "#777777") +
+  scale_y_continuous(labels = book_ticks) +
   labs(x = "Time", y = expression(X[i]), title = "Signal") +
   theme_book(8, minor_grid = FALSE)
 fig <- signal / (panel(refined, "NSP") | panel(coarse, "NSP(1)"))
-ggsave(here("output", "figures", "fig-6-14_nsp-two-stage.pdf"),
-       fig, width = 4.1456, height = 4.3706, device = book_pdf)
+save_plot(here("output", "figures", "fig-6-14_nsp-two-stage.pdf"),
+          fig, width = 4.1456, height = 4.3706)
 write_csv(refined, here("output", "results",
           "result-6-23_two-stage-lengths.csv"))
 print(refined)

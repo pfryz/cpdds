@@ -29,5 +29,5 @@ p <- map(seq_len(1000), function(i) {
          split = map_dbl(from_odd, ~ test(x[-odd], .x, 5)))
 }) |> list_rbind()
 fig <- pvalue_qq(p$reuse) | pvalue_qq(p$split)
-ggsave(here("output", "figures", "fig-6-05_splitting.pdf"),
-       fig, width = 4.6063, height = 2.6870, device = book_pdf)
+save_plot(here("output", "figures", "fig-6-05_splitting.pdf"),
+          fig, width = 4.6063, height = 2.6870)

@@ -24,14 +24,16 @@ nu <- local_contrast(length(x), tau, h)
 d <- tibble(time = seq_along(x), x, low = x + 10 * nu, middle = x + 20 * nu,
             high = x + 30 * nu)
 fig <- ggplot(d, aes(time)) +
-  geom_vline(xintercept = tau, colour = "grey") +
-  geom_vline(xintercept = tau + c(-h, h), linetype = 2, colour = "grey85") +
-  geom_line(aes(y = low), colour = "lightblue") +
-  geom_line(aes(y = middle), colour = "lightgreen") +
-  geom_line(aes(y = high), colour = "red") + geom_line(aes(y = x)) +
+  scale_y_continuous(labels = book_ticks) +
+  geom_vline(xintercept = tau, colour = "#777777") +
+  geom_vline(xintercept = tau + c(-h, h), linetype = 2, colour = "#858585") +
+  geom_line(aes(y = low), colour = "#1677AB", linetype = 2) +
+  geom_line(aes(y = middle), colour = "#117634", linetype = 4) +
+  geom_line(aes(y = high), colour = "red", linetype = 3) +
+  geom_line(aes(y = x)) +
   labs(x = "Time", y = NULL) + theme_book(8, minor_grid = FALSE)
-ggsave(here("output", "figures", "fig-6-06_conditioning.pdf"),
-       fig, width = 4.1456, height = 2.7636, device = book_pdf)
+save_plot(here("output", "figures", "fig-6-06_conditioning.pdf"),
+          fig, width = 4.1456, height = 2.7636)
 result <- tibble(tau, h, first = min(which(nu != 0)),
                  last = max(which(nu != 0)),
                  projection_error = max(abs((d$high - nu * sum(d$high * nu)) -

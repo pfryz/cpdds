@@ -43,15 +43,15 @@ if (!file.exists(cache)) {
 runs <- read_csv(cache, show_col_types = FALSE)
 panel <- function(level) {
   ggplot(filter(runs, alpha == level), aes(count)) +
-    geom_histogram(binwidth = 1, fill = "grey70", colour = "white") +
+    geom_histogram(binwidth = 1, fill = "#737373", colour = "white") +
     geom_vline(xintercept = 19, colour = "red") +
     coord_cartesian(xlim = c(5, 25)) +
     labs(x = "No. of estimated change-points", y = "Frequency",
          title = bquote(alpha == .(level))) + theme_book(8, minor_grid = FALSE)
 }
 fig <- panel(0.05) | panel(0.5)
-ggsave(here("output", "figures", "fig-6-03_smuce-counts.pdf"),
-       fig, width = 4.1456, height = 3.2721, device = book_pdf)
+save_plot(here("output", "figures", "fig-6-03_smuce-counts.pdf"),
+          fig, width = 4.1456, height = 3.2721)
 result <- summarise(runs, exact = sum(count == 19),
                     percent = 100 * mean(count == 19), .by = alpha)
 write_csv(result, here("output", "results",

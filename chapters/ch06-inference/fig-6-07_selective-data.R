@@ -26,14 +26,21 @@ d <- tibble(time = seq_along(s$x), x = s$x)
 local <- tibble(time = idx, lo = move_to(bounds[1])[idx],
                 hi = move_to(bounds[2])[idx])
 fig <- ggplot(d, aes(time)) +
-  geom_vline(xintercept = s$tau, colour = "grey") +
-  geom_vline(xintercept = s$tau + c(-25, 25), colour = "grey", linetype = 2) +
-  geom_line(aes(y = lo), data = local, colour = "lightblue") +
-  geom_line(aes(y = hi), data = local, colour = "red") +
-  geom_line(aes(y = x)) + coord_cartesian(xlim = c(50, 150)) +
+  scale_y_continuous(labels = book_ticks) +
+  geom_vline(xintercept = s$tau, colour = "#777777") +
+  geom_vline(xintercept = s$tau + c(-25, 25), colour = "#777777",
+             linetype = 2) +
+  geom_line(aes(y = lo), data = local, colour = "#1677AB", linetype = 2) +
+  geom_line(aes(y = x), linewidth = 0.4) +
+  # The smaller change nearly coincides with the observations.
+  geom_line(aes(y = hi), data = local, colour = "red", linetype = 3,
+            linewidth = 0.35) +
+  geom_point(aes(y = hi), data = local, shape = 21, colour = "red",
+             fill = "white", size = 0.78, stroke = 0.38) +
+  coord_cartesian(xlim = c(50, 150)) +
   labs(x = "Time", y = NULL) + theme_book(8, minor_grid = FALSE)
-ggsave(here("output", "figures", "fig-6-07_selective-data.pdf"),
-       fig, width = 4.1456, height = 2.7636, device = book_pdf)
+save_plot(here("output", "figures", "fig-6-07_selective-data.pdf"),
+          fig, width = 4.1456, height = 2.7636)
 result <- tibble(tau = s$tau, observed_phi = s$phi, lower = bounds[1],
                  upper = bounds[2])
 write_csv(result, here("output", "results",
