@@ -34,7 +34,7 @@ weight <- sqrt(n / (k * (n - k)))
 lr <- cusum_profile(rnorm(n))^2
 example <- tibble(k, lr)
 left <- ggplot(example, aes(k, lr)) +
-  geom_line(colour = "grey", linewidth = 0.35) +
+  geom_line(colour = "#777777", linewidth = 0.35) +
   geom_point(data = example[grid, ], colour = "red", size = 0.65) +
   labs(x = "t", y = expression(LR[t])) + theme_book(8, minor_grid = FALSE)
 
@@ -47,8 +47,8 @@ null_draw <- function(i) {
 null <- list_rbind(map(seq_len(1000), null_draw))
 right <- ggplot(null, aes(full, grid)) + geom_point(size = 0.4) +
   labs(x = "Max LR", y = "Grid LR") + theme_book(8, minor_grid = FALSE)
-ggsave(here("output", "figures", "fig-2-05_grid-statistic.pdf"),
-       left + right, width = 4.6063, height = 3.0708, device = book_pdf)
+save_plot(here("output", "figures", "fig-2-05_grid-statistic.pdf"),
+          left + right, width = 4.6063, height = 3.0708)
 
 bonferroni <- tibble(method = c("full", "grid"),
                      threshold = qchisq(0.05 / c(n - 1, length(grid)),
@@ -77,15 +77,21 @@ power <- alternatives |>
             .by = c(tau, method)) |>
   pivot_longer(Bonferroni:Monte_Carlo, names_to = "calibration",
                values_to = "power")
+# At print size adjacent circles would touch. Stagger the two rows of
+# markers to preserve the solid and dashed lines near the upper limit.
+markers <- power |>
+  filter(method == "grid",
+         tau %% 400 == if_else(calibration == "Bonferroni", 150, 350))
 fig <- ggplot(power, aes(tau, power, colour = method, linetype = calibration)) +
-  geom_line(linewidth = 0.55) +
+  geom_line(linewidth = 0.5) +
+  geom_point(data = markers, size = 1.1, shape = 16) +
   scale_colour_manual(values = c(full = "black", grid = "red")) +
   scale_linetype_manual(values = c(Bonferroni = 2, Monte_Carlo = 1)) +
   labs(x = expression(tau[0]), y = "Power") +
   theme_book(7, minor_grid = FALSE) +
   theme(legend.position = "none")
-ggsave(here("output", "figures", "fig-2-06_grid-power.pdf"),
-       fig, width = 3.2244, height = 2.1494, device = book_pdf)
+save_plot(here("output", "figures", "fig-2-06_grid-power.pdf"),
+          fig, width = 3.2244, height = 2.1494)
 size <- tibble(n, epsilon = 0.25, points = length(grid))
 write_csv(size, here("output", "results", "result-2-11_grid-size.csv"))
 write_csv(bonferroni, here("output", "results", "result-2-12_bonferroni.csv"))

@@ -51,7 +51,8 @@ while (i < length(accepted)) {
   }
 }
 left <- ggplot(qq, aes(reference, edge)) + geom_point(size = 0.6) +
-  geom_point(aes(y = middle), colour = "red", size = 0.6) + geom_abline() +
+  geom_point(aes(y = middle), colour = "red", size = 0.85, shape = 1) +
+  geom_abline() +
   labs(x = expression(chi[2]^2), y = expression(LR[tau])) +
   theme_book(8, minor_grid = FALSE)
 right <- ggplot(tibble(accepted), aes(accepted, after_stat(density))) +
@@ -59,8 +60,8 @@ right <- ggplot(tibble(accepted), aes(accepted, after_stat(density))) +
                  linewidth = 0.2) +
   labs(x = expression(hat(tau)), y = "Frequency") +
   theme_book(8, minor_grid = FALSE)
-ggsave(here("output", "figures", "fig-2-11_mean-variance.pdf"),
-       left + right, width = 4.6063, height = 3.0708, device = book_pdf)
+save_plot(here("output", "figures", "fig-2-11_mean-variance.pdf"),
+          left + right, width = 4.6063, height = 3.0708)
 edges <- tibble(proportion = mean(accepted %in% c(2, n - 2)))
 folder <- here("output", "results")
 write_csv(edges, file.path(folder, "result-2-25_minimum-length-proportion.csv"))
