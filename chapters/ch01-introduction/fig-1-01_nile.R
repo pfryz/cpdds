@@ -19,12 +19,11 @@ nile <- read_csv(here("data", "nile.csv"), show_col_types = FALSE)
 fig <- ggplot(nile, aes(year, flow)) +
   geom_line(linewidth = 0.275) +
   labs(title = "Nile River Annual Flow at Aswan (1871–1970)",
-       subtitle = "Data in 10^8 cubic meters",
-       x = "Year", y = "Flow (10^8 m³)") +
+       subtitle = expression("Data in " * 10^8 * " cubic metres"),
+       x = "Year", y = expression("Flow (" * 10^8 ~ plain(m)^3 * ")")) +
   theme_book(base_size = 6.05, grey_panel = TRUE)
-ggsave(here("output", "figures", "fig-1-01_nile.pdf"), fig,
-       width = 4.4, height = 3.3, units = "in", device = book_pdf,
-       create.dir = TRUE)
+save_plot(here("output", "figures", "fig-1-01_nile.pdf"), fig,
+          width = 4.4, height = 3.3)
 
 # Section 2's absolute CUSUM provides a check on the visual choice in 1.1.
 # The split is indexed by the last year in the first regime.

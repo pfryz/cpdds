@@ -27,14 +27,22 @@ intervals <- fit$intervals |>
 boundaries <- intervals |>
   pivot_longer(c(start_year, end_year), values_to = "year")
 
+# Shade the intersections explicitly because the EPS must be opaque.
+overlap <- intervals |>
+  transmute(start_year, end_year = lag(end_year)) |>
+  filter(start_year <= end_year)
+
 # Half a year at either end lets each band cover the whole endpoint years.
 fig <- ggplot(temperature, aes(year, anomaly_c)) +
   geom_rect(data = intervals, inherit.aes = FALSE,
             aes(xmin = start_year - 0.5, xmax = end_year + 0.5,
-                ymin = -Inf, ymax = Inf), fill = "#ffb6c1", alpha = 0.25) +
+                ymin = -Inf, ymax = Inf), fill = "#FFEDF0") +
+  geom_rect(data = overlap, inherit.aes = FALSE,
+            aes(xmin = start_year - 0.5, xmax = end_year + 0.5,
+                ymin = -Inf, ymax = Inf), fill = "#FFDFE4") +
   geom_vline(data = boundaries, aes(xintercept = year), linewidth = 0.165) +
   geom_ribbon(aes(ymin = lower_c, ymax = upper_c),
-              fill = "#a6cee3", alpha = 0.4) +
+              fill = "#DBEBF4", colour = "#4B6478", linewidth = 0.18) +
   geom_line(colour = "#1f78b4", linewidth = 0.55) +
   labs(title = "Global Temperature Anomaly (relative to 1861–1890)",
        subtitle = "with uncertainty bounds and intervals of changes in trend",
@@ -42,9 +50,8 @@ fig <- ggplot(temperature, aes(year, anomaly_c)) +
   theme_book(base_size = 7.7) +
   theme(plot.title = element_text(face = "bold"),
         plot.subtitle = element_text(colour = "grey30"))
-ggsave(here("output", "figures", "fig-1-05_temperature-intervals.pdf"), fig,
-       width = 4.4, height = 3.3, units = "in", device = book_pdf,
-       create.dir = TRUE)
+save_plot(here("output", "figures", "fig-1-05_temperature-intervals.pdf"), fig,
+          width = 4.4, height = 3.3)
 
 dir.create(here("output", "results"), recursive = TRUE, showWarnings = FALSE)
 write_csv(intervals,

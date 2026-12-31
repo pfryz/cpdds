@@ -23,6 +23,5 @@ fig <- ggplot(well_log, aes(depth_index, measurement)) +
     x = "Depth index (observation number)", y = "NMR measurement"
   ) +
   theme_book(base_size = 6.05, grey_panel = TRUE)
-ggsave(here("output", "figures", "fig-1-02_well-log.pdf"), fig,
-       width = 4.4, height = 3.3, units = "in", device = book_pdf,
-       create.dir = TRUE)
+save_plot(here("output", "figures", "fig-1-02_well-log.pdf"), fig,
+          width = 4.4, height = 3.3)
