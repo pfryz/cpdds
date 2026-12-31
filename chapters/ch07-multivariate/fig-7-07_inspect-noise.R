@@ -47,13 +47,18 @@ locations <- map(methods, function(name) {
   closest_to_truth(d)
 }) |> list_rbind()
 locations$method <- factor(locations$method, levels = methods)
-fig <- ggplot(locations, aes(tau, method, colour = first_two)) +
-  geom_vline(xintercept = c(300, 500)) + geom_point() +
-  scale_colour_manual(values = c("FALSE" = "red", "TRUE" = "black"),
-                      guide = "none") + coord_cartesian(xlim = c(0, 1000)) +
+# Draw the leading detections last, with a white rim in the dense rows.
+fig <- ggplot(locations, aes(tau, method)) +
+  geom_vline(xintercept = c(300, 500)) +
+  geom_point(data = filter(locations, !first_two), shape = 1, colour = "red",
+             size = 1.25, stroke = 0.36) +
+  geom_point(data = filter(locations, first_two), shape = 21, fill = "black",
+             colour = "white", size = 2.4, stroke = 0.5) +
+  scale_y_discrete(labels = \(x) sub("-", "\u2212", x)) +
+  coord_cartesian(xlim = c(0, 1000)) +
   labs(x = "t", y = NULL) + theme_book(8)
-ggsave(here("output", "figures", "fig-7-07_inspect-noise.pdf"),
-       fig, width = 4.1456, height = 2.7636, device = book_pdf)
+save_plot(here("output", "figures", "fig-7-07_inspect-noise.pdf"),
+          fig, width = 4.1456, height = 2.7636)
 first <- locations |> filter(first_two) |> arrange(method, tau) |>
   mutate(matched_truth = c(300, 500), error = tau - matched_truth, .by = method)
 write_csv(first, here("output", "results",
@@ -89,16 +94,8 @@ write_csv(adjusted, here("output", "results",
           "result-7-06_adjusted-inspect.csv"))
 print(adjusted)
 heavy <- filter(locations, method == "t-5")
-# Any raised threshold also removes the descendants of a pruned split.
-survives <- function(d, s, e, depth, threshold) {
-  root <- which(d$tau >= s & d$tau <= e & d$depth == depth)
-  if (!length(root) || d$score[root] < threshold) return(integer())
-  tau <- d$tau[root]
-  c(root, survives(d, s, tau - 1, depth + 1, threshold),
-    survives(d, tau + 1, e, depth + 1, threshold))
-}
 path <- map_int(sort(unique(c(8.2, heavy$score, Inf))), function(threshold) {
-  kept <- survives(heavy, 1, 999, 1, threshold)
+  kept <- inspect_survivors(heavy, 1, 999, 1, threshold)
   nearest <- ifelse(heavy$tau[kept] < 400, 300, 500)
   if (any(abs(heavy$tau[kept] - nearest) > tolerance) ||
       anyDuplicated(nearest)) return(0L)

@@ -32,12 +32,12 @@ panel <- function(mult, split_data) {
   }
   ggplot(d, aes(stat)) +
     geom_histogram(aes(y = after_stat(density)), binwidth = 0.2,
-                   fill = "grey85", colour = "black", linewidth = 0.3) +
+                   fill = "#858585", colour = "black", linewidth = 0.3) +
     labs(x = "Test statistic", y = label, title = title) +
     theme_book(8, minor_grid = FALSE)
 }
 multiples <- c(0.25, 1, 1.5)
 plots <- c(map(multiples, panel, FALSE), map(multiples, panel, TRUE))
 fig <- wrap_plots(plots, nrow = 2)
-ggsave(here("output", "figures", "fig-7-05_inspect-null.pdf"),
-       fig, width = 4.6063, height = 3.8385, device = book_pdf)
+save_plot(here("output", "figures", "fig-7-05_inspect-null.pdf"),
+          fig, width = 4.6063, height = 3.8385)
