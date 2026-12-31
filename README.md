@@ -30,22 +30,47 @@ Loading `mosum` also loads R's `tcltk` package, which needs the X11 libraries
 that XQuartz provides. [XQuartz installer](https://www.xquartz.org/) ·
 [CRAN's macOS installation notes](https://cran.r-project.org/bin/macosx/)
 
-Open R in the repository root and install the pinned packages with
+On a Mac with Homebrew, install FreeType with `brew install freetype` if
+needed. The following R commands let the compiler find it when building
+`systemfonts` from source. Run them in R from the repository root to
+install the pinned packages.
 
 ```r
+if (Sys.info()[["sysname"]] == "Darwin" && nzchar(Sys.which("brew"))) {
+  prefix <- system2("brew", c("--prefix", "freetype"), stdout = TRUE)
+  Sys.setenv(LIBRARY_PATH = file.path(prefix, "lib"))
+}
 renv::restore()
 ```
 
-From the repository root, run a chapter script in a fresh session. For example,
+To redraw the figures, use R with Cairo support and Python 3 with
+[pypdf](tools/requirements.txt). We tested Python 3.12 and 3.14.
+From the repository root, create a virtual environment once, activate it
+and install the PDF library.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r tools/requirements.txt
+```
+
+On Windows, use `py -m venv .venv` and `.venv\Scripts\Activate.ps1` in
+PowerShell, then `python -m pip install -r tools/requirements.txt`.
+Activate the environment in each new terminal before running a figure
+script. For example, from the repository root run
 
 ```sh
 Rscript chapters/ch01-introduction/fig-1-05_temperature-intervals.R
 ```
 
-Figures are saved as PDFs in `output/figures/`. Numerical analyses print their
-results and write CSVs in `output/results/`. Some long simulations reuse saved
-replicates. The corresponding script names its cache and regenerates it when
-the cache is absent. [Data and attribution](data/README.md)
+The 99 PDFs in [output/figures](output/figures/) are the figures used in
+the book. Each figure script embeds the fonts and finishes the label
+spacing automatically. [Details of the PDF output](REPORT.md#figures)
+
+Numerical analyses print their results and write CSVs in `output/results/`.
+Some long simulations reuse saved replicates. The corresponding script
+names its cache and regenerates it when the cache is absent.
+[Data and attribution](data/README.md)
 
 ## Reproduce the book
 
@@ -54,10 +79,15 @@ Rscript run_all.R
 Rscript run_all.R --skip-slow
 Rscript tests/test-listings.R
 Rscript tests/test-results.R
+Rscript tests/test-rank-routines.R
+Rscript tests/test-selective-tail.R
+Rscript tests/test-focus.R
+Rscript tests/test-inventory.R
 ```
 
 The first command runs each distinct chapter script once in a fresh R session.
-The second omits scripts whose measured running time exceeds ten minutes.
+The second is an alternative that skips scripts taking over ten minutes.
+With the supplied simulation caches, all scripts run within this limit.
 Fifteen CSVs are included. The first calcium example downloads Spikefinder
 training series 7 from the challenge organisers and saves cell 13 locally.
 To prepare for offline work, run `Rscript data-raw/calcium.R` once while
@@ -73,7 +103,8 @@ treat run times as machine-dependent. [Printed-listing outcomes](tests/listing-r
 Each chapter below lists the figure, listing, result or dataset, its script
 and its output. Expand a chapter to find an item. Numbering follows the
 book. The machine-readable inventory also gives LaTeX labels,
-figure sizes and measured run times. The tables can be regenerated with
+requested plot sizes in inches and measured run times in minutes.
+The tables can be regenerated with
 `Rscript tools/update-index.R`. [Manifest](manifest.csv)
 
 <!-- begin generated inventory -->
@@ -449,8 +480,8 @@ figure sizes and measured run times. The tables can be regenerated with
 | result-7-11 | Threshold interval separating the two groups under trimming (11.1 to 15.6) | [result-7-11_threshold-range.R](chapters/ch07-multivariate/result-7-11_threshold-range.R) | [result-7-11_threshold-range.csv](output/results/result-7-11_threshold-range.csv) |
 | result-7-12 | Inspect count without minimum segment length (65) | [result-7-12_untrimmed-inspect.R](chapters/ch07-multivariate/result-7-12_untrimmed-inspect.R) | [result-7-12_untrimmed-inspect.csv](output/results/result-7-12_untrimmed-inspect.csv) |
 | result-7-13 | True-neighbour contrasts without trimming (14.63 and 8.23) | [result-7-12_untrimmed-inspect.R](chapters/ch07-multivariate/result-7-12_untrimmed-inspect.R) | [result-7-12_untrimmed-inspect.csv](output/results/result-7-12_untrimmed-inspect.csv) |
-| result-7-14 | Largest contrast outside the two nearest estimates without trimming (21.72 at 503) | [result-7-12_untrimmed-inspect.R](chapters/ch07-multivariate/result-7-12_untrimmed-inspect.R) | [result-7-12_untrimmed-inspect.csv](output/results/result-7-12_untrimmed-inspect.csv) |
-| result-7-15 | Untrimmed contrasts above 13.4 (five in total, four outside the two nearest estimates) | [result-7-12_untrimmed-inspect.R](chapters/ch07-multivariate/result-7-12_untrimmed-inspect.R) | [result-7-12_untrimmed-inspect.csv](output/results/result-7-12_untrimmed-inspect.csv) |
+| result-7-14 | Strongest contrast near 500 without trimming (21.72 at 503) | [result-7-12_untrimmed-inspect.R](chapters/ch07-multivariate/result-7-12_untrimmed-inspect.R) | [result-7-12_untrimmed-inspect.csv](output/results/result-7-12_untrimmed-inspect.csv) |
+| result-7-15 | Excluding the false positives at 85 and 86 loses the change at 300. At most one true change remains without false positives. | [result-7-12_untrimmed-inspect.R](chapters/ch07-multivariate/result-7-12_untrimmed-inspect.R) | [result-7-12_untrimmed-inspect.csv](output/results/result-7-12_untrimmed-inspect.csv) |
 
 </details>
 
@@ -507,4 +538,4 @@ individual source terms. Cite Paul Fearnhead and Piotr Fryzlewicz,
 ## Acknowledgement
 
 The code in this repository was written by the authors and reorganised,
-modernised and tested with the help of Codex (OpenAI), November 2026.
+modernised and tested with the help of Codex (OpenAI), November and December 2026.
