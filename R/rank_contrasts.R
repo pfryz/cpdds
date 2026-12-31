@@ -38,6 +38,7 @@ carlstein <- function(x, modulus = TRUE, summary_function = mean) {
 rank_panel <- function(x, label, limits = NULL, tau = integer()) {
   d <- tibble::tibble(time = seq_along(x), value = x)
   ggplot2::ggplot(d, ggplot2::aes(time, value)) +
+    ggplot2::scale_y_continuous(labels = book_ticks) +
     ggplot2::geom_line(linewidth = 0.35) +
     ggplot2::geom_vline(xintercept = tau, colour = "brown", linetype = 2) +
     ggplot2::coord_cartesian(ylim = limits) +

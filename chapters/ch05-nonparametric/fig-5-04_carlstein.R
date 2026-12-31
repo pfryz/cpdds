@@ -29,8 +29,8 @@ panels <- function(modulus, label) {
 }
 fig <- top / panels(TRUE, "Carlstein (modulus)") /
   panels(FALSE, "Carlstein (signed)")
-ggsave(here("output", "figures", "fig-5-04_carlstein.pdf"),
-       fig, width = 4.1456, height = 4.1209, device = book_pdf)
+save_plot(here("output", "figures", "fig-5-04_carlstein.pdf"),
+          fig, width = 4.1456, height = 4.1209)
 at_change <- row_cusums(outer(spread, spread, ">="), FALSE)[, 200]
 result <- tibble(positive = sum(at_change > 1e-12),
                  negative = sum(at_change < -1e-12),

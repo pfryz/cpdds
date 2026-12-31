@@ -27,8 +27,8 @@ pair <- function(x) {
     rank_panel(abs(rank_score(x)), expression("|" * D[1] * "|"), c(0, 6))
 }
 fig <- pair(gaussian) / pair(mean_fixed) / pair(median_fixed)
-ggsave(here("output", "figures", "fig-5-03_mann-whitney.pdf"),
-       fig, width = 4.1456, height = 4.1209, device = book_pdf)
+save_plot(here("output", "figures", "fig-5-03_mann-whitney.pdf"),
+          fig, width = 4.1456, height = 4.1209)
 # Independent centred Gaussian variables have a centred Gaussian difference.
 sd_difference <- sqrt(1 + 9)
 result <- tibble(left_greater = pnorm(0, sd = sd_difference,

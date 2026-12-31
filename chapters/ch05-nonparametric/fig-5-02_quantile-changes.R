@@ -29,8 +29,8 @@ top <- rank_panel(x, expression(X[i])) |
 bottom <- rank_panel(upper, expression(CUSUM(sign(X[i] - q[0.8])))) |
   rank_panel(mw, expression("|" * D[1] * "|"))
 fig <- top / bottom
-ggsave(here("output", "figures", "fig-5-02_quantile-changes.pdf"),
-       fig, width = 4.1456, height = 4.1209, device = book_pdf)
+save_plot(here("output", "figures", "fig-5-02_quantile-changes.pdf"),
+          fig, width = 4.1456, height = 4.1209)
 result <- tibble(method = c("median signs", "80% quantile signs",
                            "Mann-Whitney"),
                  location = c(which.max(median_score), which.max(upper),

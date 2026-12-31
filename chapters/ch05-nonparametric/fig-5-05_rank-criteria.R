@@ -23,7 +23,7 @@ panel <- function(x, zero_line = FALSE) {
   d <- tibble(time = seq_along(x)[-length(x)], mw = rank_score(x),
               carlstein = carlstein(x, FALSE))
   p <- ggplot(d, aes(time)) + geom_line(aes(y = mw)) +
-    geom_line(aes(y = carlstein), colour = "red") +
+    geom_line(aes(y = carlstein), colour = "red", linetype = 2) +
     coord_cartesian(ylim = c(0, 3)) + labs(x = "Time", y = "Value") +
     theme_book(8, minor_grid = FALSE)
   if (zero_line) p <- p + geom_hline(yintercept = 0, linetype = 2)
@@ -31,8 +31,8 @@ panel <- function(x, zero_line = FALSE) {
 }
 constant <- rep(1, 10)
 fig <- panel(constant) | panel(1 + rnorm(10), TRUE)
-ggsave(here("output", "figures", "fig-5-05_rank-criteria.pdf"),
-       fig, width = 4.1456, height = 2.9092, device = book_pdf)
+save_plot(here("output", "figures", "fig-5-05_rank-criteria.pdf"),
+          fig, width = 4.1456, height = 2.9092)
 result <- tibble(split = 1:9, carlstein = carlstein(constant, FALSE),
                  mann_whitney = rank_score(constant))
 write_csv(result, here("output", "results", "result-5-05_constant-ties.csv"))
