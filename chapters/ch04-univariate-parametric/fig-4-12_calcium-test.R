@@ -5,7 +5,8 @@
 # result-4-21
 # Section 4.1.5, Example: Calcium imaging data.
 # Choose penalties on the first half and evaluate the second half.
-# Packages: FastLZeroSpikeInference, gfpop, ggplot2, here, purrr, readr, tibble.
+# Packages: dplyr, FastLZeroSpikeInference, gfpop, ggplot2, here, purrr, readr,
+#           tibble.
 # Input: data/calcium.csv.
 # Output: output/figures/fig-4-12_calcium-test.pdf.
 # Output: output/results/result-4-18_test-spikes.csv.
@@ -52,10 +53,13 @@ red <- list(signal = mon$parameters, spikes = which(mon$states == "spike"))
 blue <- list(signal = geo$estimated_calcium,
              spikes = which(diff(geo$estimated_calcium) > threshold) + 1L)
 truth <- which(test$spike_count > 0)
-fig <- calcium_panel(test$fluorescence, truth, red, blue, ymax = 10,
-                     red_on_top = TRUE)
-ggsave(here("output", "figures", "fig-4-12_calcium-test.pdf"),
-       fig, width = 4.6063, height = 3.0708, device = book_pdf)
+fig <- calcium_panel(test$fluorescence, truth, red, blue, ymax = NA_real_,
+                     y_breaks = seq(0, max(test$fluorescence), by = 2.5)) +
+  # The fits would otherwise cover the observations above the old limit.
+  geom_point(data = \(d) dplyr::filter(d, fluorescence > 10),
+             size = 0.25)
+save_plot(here("output", "figures", "fig-4-12_calcium-test.pdf"),
+          fig, width = 4.6063, height = 3.0708)
 counts <- tibble(bins = n, seconds = n / 100, occupied_bins = length(truth),
                  reference_spikes = sum(test$spike_count))
 write_csv(counts, here("output", "results",

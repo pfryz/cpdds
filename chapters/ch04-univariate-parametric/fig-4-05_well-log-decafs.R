@@ -21,7 +21,7 @@ tau <- fit$changepoints
 d <- tibble(time = seq_along(x), mean = fit$signal,
             segment = cumsum(time %in% (tau + 1L)))
 fig <- well_log_plot(x, tau) +
-  geom_line(aes(time, mean, group = segment), data = d, colour = "lightblue",
+  geom_line(aes(time, mean, group = segment), data = d, colour = "#1677AB",
             linewidth = 0.65)
-ggsave(here("output", "figures", "fig-4-05_well-log-decafs.pdf"),
-       fig, width = 4.6063, height = 3.0708, device = book_pdf)
+save_plot(here("output", "figures", "fig-4-05_well-log-decafs.pdf"),
+          fig, width = 4.6063, height = 3.0708)

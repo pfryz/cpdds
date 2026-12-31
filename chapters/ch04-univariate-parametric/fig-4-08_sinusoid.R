@@ -41,5 +41,5 @@ second <- trend_panel(y, mu, linear$fit[, which.min(l1$mse)])
 third <- trend_panel(y, mu, quadratic$fit[, which.min(l2$mse)])
 fourth <- trend_error_plot(errors, 81)
 fig <- (first | second) / (third | fourth)
-ggsave(here("output", "figures", "fig-4-08_sinusoid.pdf"),
-       fig, width = 4.6063, height = 4.6062, device = book_pdf)
+save_plot(here("output", "figures", "fig-4-08_sinusoid.pdf"),
+          fig, width = 4.6063, height = 4.6062)

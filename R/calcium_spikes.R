@@ -91,7 +91,7 @@ vr_distance <- function(truth, estimate, n, delta = 0.1) {
 }
 
 calcium_panel <- function(y, truth, red, blue = NULL, ymax = 5,
-                          red_on_top = FALSE) {
+                          y_breaks = ggplot2::waiver()) {
   df <- tibble::tibble(time = seq_along(y) / 100, fluorescence = y)
   ticks <- function(spikes, level, ink) {
     data <- tibble::tibble(time = spikes / 100)
@@ -102,18 +102,18 @@ calcium_panel <- function(y, truth, red, blue = NULL, ymax = 5,
   p <- ggplot2::ggplot(df, ggplot2::aes(time, fluorescence)) +
     ggplot2::geom_point(size = 0.25) +
     ticks(truth, -0.2, "black") + ticks(red$spikes, -0.6, "red") +
-    ggplot2::scale_y_continuous(limits = c(-1.5, ymax)) +
+    ggplot2::scale_y_continuous(limits = c(-1.5, ymax), breaks = y_breaks) +
     ggplot2::labs(x = "Time (s)", y = "Fluorescence") +
     theme_book(8, minor_grid = FALSE)
   red_line <- ggplot2::geom_line(ggplot2::aes(y = red$signal), colour = "red",
-                                 linewidth = 0.65, na.rm = TRUE)
-  if (!red_on_top) p <- p + red_line
+                                 linewidth = 0.45, na.rm = TRUE)
+  p <- p + red_line
   if (!is.null(blue)) {
     p <- p + ggplot2::geom_line(ggplot2::aes(y = blue$signal),
-                               colour = "lightblue", linewidth = 0.65,
+                               colour = "#005683", linetype = "32",
+                               linewidth = 0.82,
                                na.rm = TRUE) +
-      ticks(blue$spikes, -1, "lightblue")
+      ticks(blue$spikes, -1, "#005683")
   }
-  if (red_on_top) p <- p + red_line
   p
 }

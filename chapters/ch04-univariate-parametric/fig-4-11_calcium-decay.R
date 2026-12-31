@@ -37,8 +37,8 @@ geometric <- spike_fit(path, 11)
 red <- list(signal = monotone$parameters,
             spikes = which(monotone$states == "spike"))
 fig <- calcium_panel(y, truth, red, geometric)
-ggsave(here("output", "figures", "fig-4-11_calcium-decay.pdf"),
-       fig, width = 4.6063, height = 3.0708, device = book_pdf)
+save_plot(here("output", "figures", "fig-4-11_calcium-decay.pdf"),
+          fig, width = 4.6063, height = 3.0708)
 settings <- tibble(penalty, reference = length(truth),
                    monotone = length(red$spikes),
                    geometric = length(geometric$spikes))

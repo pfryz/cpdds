@@ -52,9 +52,11 @@ trend_panel <- function(y, mu, fit) {
   d <- tibble::tibble(time = seq_len(500), x = head(y, 500),
                       truth = head(mu, 500), estimate = head(fit, 500))
   ggplot2::ggplot(d, ggplot2::aes(time)) +
+    ggplot2::scale_y_continuous(labels = book_ticks) +
     ggplot2::geom_line(ggplot2::aes(y = truth), linewidth = 0.7) +
     ggplot2::geom_point(ggplot2::aes(y = x), size = 0.25) +
-    ggplot2::geom_line(ggplot2::aes(y = estimate), colour = "red") +
+    ggplot2::geom_line(ggplot2::aes(y = estimate), colour = "red",
+                       linetype = 2) +
     ggplot2::labs(x = expression(t), y = expression(X[t])) +
     theme_book(8, minor_grid = FALSE)
 }
@@ -63,7 +65,10 @@ trend_error_plot <- function(errors, max_changes) {
   d <- dplyr::summarise(errors, mse = min(mse), .by = c(method, changes))
   d <- d[d$changes <= max_changes, ]
   ggplot2::ggplot(d, ggplot2::aes(changes, mse, colour = method)) +
-    ggplot2::geom_line() + ggplot2::scale_y_log10() +
+    ggplot2::geom_line(ggplot2::aes(linetype = method)) +
+    ggplot2::scale_linetype_manual(values = c(cpop = 2, linear = 1,
+                                              quadratic = 3)) +
+    ggplot2::scale_y_log10() +
     ggplot2::scale_colour_manual(values = c(cpop = "red", linear = "black",
                                             quadratic = "blue")) +
     ggplot2::labs(x = "No. of Change Points", y = "MSE") +

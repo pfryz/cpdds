@@ -16,7 +16,8 @@ source(here("R", "theme_book.R"))
 jump <- seq(-6, 6, length.out = 500)
 d <- tibble(jump, penalty = pmin(jump^2, 10))
 fig <- ggplot(d, aes(jump, penalty)) + geom_line(linewidth = 0.8) +
+  scale_x_continuous(labels = book_ticks) +
   labs(x = expression(theta[t+1] - theta[t]), y = "Penalty") +
   theme_book(8, minor_grid = FALSE)
-ggsave(here("output", "figures", "fig-4-04_hybrid-penalty.pdf"),
-       fig, width = 4.1456, height = 2.7636, device = book_pdf)
+save_plot(here("output", "figures", "fig-4-04_hybrid-penalty.pdf"),
+          fig, width = 4.1456, height = 2.7636)
