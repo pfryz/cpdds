@@ -36,10 +36,10 @@ eta <- exp(seq(log(0.1 * sqrt(2)), log(3.2 * sqrt(2)),
                length.out = 26))
 cache <- here("output", "results", "fig-8-05_delay-simulation.csv")
 d <- online_delays("trained", 300, TRUE, eta, critical, cache)
-fig <- delay_plot(d, online_grids()$trained, limits = c(0.5, 1.25),
+fig <- delay_plot(d, online_grids()$trained, limits = c(NA, 1.25),
                   log_y = FALSE)
-ggsave(here("output", "figures", "fig-8-05_delay-trained-300.pdf"),
-       fig, width = 4.1456, height = 2.7636, device = book_pdf)
+save_plot(here("output", "figures", "fig-8-05_delay-trained-300.pdf"),
+          fig, width = 4.1456, height = 2.7636)
 wide <- filter(calibration, baseline == "estimated", grid == "wide")
 write_csv(wide, here("output", "results",
           "result-8-11_trained-wide.csv"))

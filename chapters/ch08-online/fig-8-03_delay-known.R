@@ -34,8 +34,8 @@ eta <- exp(seq(log(0.1 / sqrt(2)), log(3.2 * sqrt(2)),
 cache <- here("output", "results", "fig-8-03_delay-simulation.csv")
 d <- online_delays("wide", 300, FALSE, eta, critical, cache)
 fig <- delay_plot(d, online_grids()$wide, limits = NULL, log_y = TRUE)
-ggsave(here("output", "figures", "fig-8-03_delay-known.pdf"),
-       fig, width = 4.1456, height = 2.7636, device = book_pdf)
+save_plot(here("output", "figures", "fig-8-03_delay-known.pdf"),
+          fig, width = 4.1456, height = 2.7636)
 write_csv(critical, here("output", "results",
           "result-8-05_known-thresholds.csv"))
 print(critical)

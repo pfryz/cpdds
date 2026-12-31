@@ -29,12 +29,12 @@ curves <- map(tau + 1L, function(i) {
 }) |> list_rbind()
 envelope <- tibble(theta, q = apply(matrix(curves$q, ncol = n), 1, max))
 fig <- ggplot(curves, aes(theta, q)) +
-  geom_line(aes(group = tau), colour = "grey85") +
+  geom_line(aes(group = tau), colour = "#858585", linewidth = 0.25) +
   geom_line(data = envelope, linewidth = 0.7) +
   coord_cartesian(ylim = c(-0.25, 3)) +
   labs(x = expression(theta), y = expression(Q[t](theta))) + theme_book(8)
-ggsave(here("output", "figures", "fig-8-01_focus-envelope.pdf"),
-       fig, width = 4.1456, height = 2.7636, device = book_pdf)
+save_plot(here("output", "figures", "fig-8-01_focus-envelope.pdf"),
+          fig, width = 4.1456, height = 2.7636)
 # Divide by positive theta. Each winning line must exceed all other lines.
 result <- map(tau + 1L, function(i) {
   slope <- a[i] - a
