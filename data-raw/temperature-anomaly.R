@@ -1,6 +1,6 @@
 # data-temperature-anomaly, Figures 1.3 and 1.5 (Fig:ch1-temp, Fig:ch1-temp2)
 # Motivating examples
-# Keep the supplied world series and both uncertainty limits.
+# Select the world series and both uncertainty limits.
 # Packages: dplyr, here, readr.
 # Input: temperature-anomaly.filtered/temperature-anomaly.csv.
 # Output: data/temperature_anomaly.csv.
