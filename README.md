@@ -43,29 +43,17 @@ if (Sys.info()[["sysname"]] == "Darwin" && nzchar(Sys.which("brew"))) {
 renv::restore()
 ```
 
-To redraw the figures, use R with Cairo support and Python 3 with
-[pypdf](tools/requirements.txt). We tested Python 3.12 and 3.14.
-From the repository root, create a virtual environment once, activate it
-and install the PDF library.
-
-```sh
-python3 -m venv .venv
-source .venv/bin/activate
-python3 -m pip install -r tools/requirements.txt
-```
-
-On Windows, use `py -m venv .venv` and `.venv\Scripts\Activate.ps1` in
-PowerShell, then `python -m pip install -r tools/requirements.txt`.
-Activate the environment in each new terminal before running a figure
-script. For example, from the repository root run
+To redraw a figure, use R with Cairo support. For example, from the
+repository root run
 
 ```sh
 Rscript chapters/ch01-introduction/fig-1-05_temperature-intervals.R
 ```
 
 The 99 PDFs in [output/figures](output/figures/) are the figures used in
-the book. Each figure script embeds the fonts and finishes the label
-spacing automatically. [Details of the PDF output](REPORT.md#figures)
+the book. Running a figure script replaces its PDF with the same plot,
+although the letter spacing in the labels may differ slightly.
+[Details of the PDF output](REPORT.md#figures)
 
 Numerical analyses print their results and write CSVs in `output/results/`.
 Some long simulations reuse saved replicates. The corresponding script

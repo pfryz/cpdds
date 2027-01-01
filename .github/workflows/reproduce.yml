@@ -23,11 +23,6 @@ jobs:
           brew list --versions freetype || brew install freetype
           echo "LIBRARY_PATH=$(brew --prefix freetype)/lib" >> "$GITHUB_ENV"
       - uses: r-lib/actions/setup-renv@v2
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Install the PDF finishing library
-        run: python3 -m pip install -r tools/requirements.txt
       - name: Run the chapter scripts
         run: Rscript run_all.R --skip-slow
       - name: Verify numerical results and printed listings

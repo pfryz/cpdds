@@ -16,8 +16,8 @@ that the shorter printed examples assume are already available. The
 in order within each chapter. It evaluates the commands in four console
 transcripts and records warnings in the [run log](tests/listing-runs.csv).
 
-Follow the [setup instructions](README.md#run-an-example) for R 4.6.2,
-[the pinned packages](renv.lock) and Python before running the scripts.
+Follow the [setup instructions](README.md#run-an-example) for R 4.6.2
+and [the pinned packages](renv.lock) before running the scripts.
 On macOS install XQuartz so that `mosum` can load Tcl/Tk.
 The examples use the CRAN versions of `mosum`, `fpopw` and `focus`.
 The first calcium example requires internet access to obtain the Spikefinder
@@ -47,14 +47,11 @@ new simulation will take longer.
 
 ## Figures
 
-The [plot helper](R/theme_book.R) saves a white, opaque page using Cairo.
-Check that `capabilities("cairo")` returns `TRUE` in R. The
-[PDF finishing step](tools/finish-pdf.py) checks for transparency, removes
-Cairo’s redundant page group and uses the embedded font widths to space
-letters in ordinary words. It runs as part of each figure script.
-
-All 99 figures regenerated on the reference system matched the book PDFs
-byte for byte. All fonts are embedded. The build used Helvetica on macOS.
+The [plot helper](R/theme_book.R) saves each PDF directly using Cairo.
+Check that `capabilities("cairo")` returns `TRUE` in R. Redrawing a figure
+gives the same plot as in the book, although the letter spacing in the
+labels may differ slightly. The book PDFs have all fonts embedded.
+The build used Helvetica on macOS.
 The font chosen by Cairo and the PDF encoding can depend on the system.
 The manifest gives the sizes passed to the graphics device in inches.
 Cairo writes whole PDF points (72 points per inch).
