@@ -53,7 +53,7 @@ if (!file.exists(cache)) {
   simulate <- function(n) {
     mu <- sample_blocks(n)
     truth <- which(diff(mu) != 0)
-    # The original reset seed 1 at the start of each sample size.
+    # Start each sample size with the same random seed.
     errors <- with_seed(1, map_int(seq_len(250), function(i) {
       x <- mu + 10 * rnorm(n)
       split <- least_squares(x)

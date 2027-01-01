@@ -24,7 +24,7 @@ source(here("R", "well_log.R"))
 x <- clean_well_log()
 short <- mosum(x, G = 100)$cpts
 long <- mosum(x, G = 200)$cpts
-# The authors marked the seventh fit and the interval from fits 11 to 12.
+# Highlight the seventh estimate and the gap between estimates 11 and 12.
 poor <- long[7]
 edges <- long[c(11, 12)]
 bottom <- well_log_plot(x, long) +
@@ -39,7 +39,7 @@ save_plot(here("output", "figures", "fig-3-26_well-log-mosum.pdf"),
           fig, width = 4.6063, height = 3.8385)
 locations <- tibble(tau = long, spacing = c(NA_integer_, diff(long)),
                     flagged_location = long == poor,
-                      marked_edge = long %in% edges)
+                    marked_edge = long %in% edges)
 inside <- short[short > edges[1] & short < edges[2]]
 locations$short_splits_in_marked_gap <- length(inside)
 write_csv(locations, here("output", "results", "result-3-57_mosum-spacing.csv"))

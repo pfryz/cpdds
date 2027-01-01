@@ -1,6 +1,6 @@
 # result-6-16
 # Section 6.7.2, Properties of NSP.
-# Reconstruct the package calibration constant by inverting its threshold.
+# Find the calibration constant by inverting its threshold.
 # Packages: here, nsp, readr, tibble.
 # Input: exported nsp calibration.
 # Output: output/results/result-6-16_nsp-calibration.csv.

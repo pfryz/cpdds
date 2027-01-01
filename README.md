@@ -3,9 +3,7 @@
 R code and data for the book by Paul Fearnhead and Piotr Fryzlewicz. The
 companion reproduces 99 figures and provides runnable versions of all 60
 printed listings. The inventory also tracks numerical claims and distinguishes
-the book’s experiments from studies cited for context. The
-[earlier chapter drafts](https://pfryz.github.io/publications/index.html#book)
-use a different numbering scheme.
+the book’s experiments from studies cited for context.
 
 [Browse the figures](output/figures/) · [Numerical results](output/results/) ·
 [Data and sources](data/README.md) · [Reproduction notes](REPORT.md)
@@ -25,7 +23,10 @@ use a different numbering scheme.
 
 [Download and extract the repository](https://github.com/pfryz/cpdds/archive/refs/heads/main.zip)
 or clone it with `git clone https://github.com/pfryz/cpdds.git`.
-We used R 4.6.2 on Apple Silicon. On macOS, install XQuartz 2.8.5 or later.
+We tested the code with R 4.6.2 on Apple Silicon running macOS 27.3
+locally and macOS 15 on GitHub Actions. Other systems are untested.
+
+On macOS, install XQuartz 2.8.5 or later.
 Loading `mosum` also loads R's `tcltk` package, which needs the X11 libraries
 that XQuartz provides. [XQuartz installer](https://www.xquartz.org/) ·
 [CRAN's macOS installation notes](https://cran.r-project.org/bin/macosx/)
@@ -75,12 +76,14 @@ Rscript tests/test-inventory.R
 
 The first command runs each distinct chapter script once in a fresh R session.
 The second is an alternative that skips scripts taking over ten minutes.
-With the supplied simulation caches, all scripts run within this limit.
+With the included simulation caches, all scripts run within this limit.
 Fifteen CSVs are included. The first calcium example downloads Spikefinder
 training series 7 from the challenge organisers and saves cell 13 locally.
 To prepare for offline work, run `Rscript data-raw/calcium.R` once while
-online. With the authors' original files present locally,
-`Rscript run_all.R --rebuild-data` also runs the data converters.
+online. To rerun the data converters, first obtain the
+[original downloads](data/README.md#rerunning-the-data-conversions),
+then run `Rscript run_all.R --rebuild-data`.
+
 The printed-listing test records the package diagnostics for each example.
 The numerical checks compare the outputs against the recorded results and
 treat run times as machine-dependent. [Printed-listing outcomes](tests/listing-runs.csv) ·
@@ -343,7 +346,7 @@ The tables can be regenerated with
 | result-4-07 | Change in VR distance for adding one correct spike or one isolated false spike (about minus or plus 1) | [fig-4-09_calcium-spikes.R](chapters/ch04-univariate-parametric/fig-4-09_calcium-spikes.R) | [result-4-07_vr-unit.csv](output/results/result-4-07_vr-unit.csv) |
 | result-4-08 | Reported scale of an external calcium imaging study (nearly 60,000 neurons) | Literature | Published source |
 | data-population-imaging | Large population imaging study cited as a computational example | Literature | Published source |
-| result-4-09 | Geometric decay and baseline taken from earlier fits (0.986 and 0) | [fig-4-09_calcium-spikes.R](chapters/ch04-univariate-parametric/fig-4-09_calcium-spikes.R) | [result-4-09_calcium-decay.csv](output/results/result-4-09_calcium-decay.csv) |
+| result-4-09 | Geometric decay and baseline for the calcium trace (0.986 and 0) | [fig-4-09_calcium-spikes.R](chapters/ch04-univariate-parametric/fig-4-09_calcium-spikes.R) | [result-4-09_calcium-decay.csv](output/results/result-4-09_calcium-decay.csv) |
 | listing-4-08 | Fit a generalised lasso to the first ten seconds of fluorescence | [listing-4-08_calcium-l1.R](chapters/ch04-univariate-parametric/listing-4-08_calcium-l1.R) | Console |
 | listing-4-09 | Compute the spike path with an unrestricted L0 fit | [listing-4-09_calcium-l0.R](chapters/ch04-univariate-parametric/listing-4-09_calcium-l0.R) | Console |
 | Figure 4.9 | Fluorescence fits and inferred spikes under L1 and L0 penalties | [fig-4-09_calcium-spikes.R](chapters/ch04-univariate-parametric/fig-4-09_calcium-spikes.R) | [fig-4-09_calcium-spikes.pdf](output/figures/fig-4-09_calcium-spikes.pdf) |
@@ -517,7 +520,7 @@ The tables can be regenerated with
 
 ## Licence and citation
 
-The authors' companion code uses the MIT licence. The data retain their
+The code uses the MIT licence. The data retain their
 individual source terms. Cite Paul Fearnhead and Piotr Fryzlewicz,
 *Change-Point Detection and Data Segmentation*, and the companion repository.
 [Code licence](LICENSE) · [Data sources and terms](data/README.md) ·
@@ -525,5 +528,4 @@ individual source terms. Cite Paul Fearnhead and Piotr Fryzlewicz,
 
 ## Acknowledgement
 
-The code in this repository was written by the authors and reorganised,
-modernised and tested with the help of Codex (OpenAI), November and December 2026.
+We prepared and tested the code with the help of Codex (OpenAI).

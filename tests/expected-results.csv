@@ -254,7 +254,7 @@ result-3-57,spacing,,176,output/results/result-3-57_mosum-spacing.csv,spacing,13
 result-3-57,spacing,,326,output/results/result-3-57_mosum-spacing.csv,spacing,14,successive spacing
 result-3-57,spacing,,196,output/results/result-3-57_mosum-spacing.csv,spacing,15,successive spacing
 result-3-57,spacing,,423,output/results/result-3-57_mosum-spacing.csv,spacing,16,successive spacing
-result-3-58,tau,,1443,output/results/result-3-57_mosum-spacing.csv,tau,7,author-marked poor location
+result-3-58,tau,,1443,output/results/result-3-57_mosum-spacing.csv,tau,7,seventh estimate at bandwidth 200
 result-3-59,short_splits_in_marked_gap,,2,output/results/result-3-57_mosum-spacing.csv,short_splits_in_marked_gap,1,bandwidth-100 detections within marked gap
 result-3-60,bandwidth_100,,0,output/results/result-3-60_mosum-missed.csv,bandwidth_100,1,fitted membership; missed change is a visual assessment
 result-3-60,multiscale,,1,output/results/result-3-60_mosum-missed.csv,multiscale,1,fitted membership; missed change is a visual assessment
@@ -299,7 +299,7 @@ result-3-63,difference,,0,output/results/result-3-61_elbow-count.csv,difference,
 result-3-63,difference,,0,output/results/result-3-61_elbow-count.csv,difference,9,difference between ordered fitted locations
 result-3-63,difference,,1,output/results/result-3-61_elbow-count.csv,difference,10,difference between ordered fitted locations
 result-3-63,difference,,0,output/results/result-3-61_elbow-count.csv,difference,11,difference between ordered fitted locations
-result-4-01,penalty,,500000000,output/results/result-4-01_biweight-penalty.csv,penalty,1,supplied empirical penalty
+result-4-01,penalty,,500000000,output/results/result-4-01_biweight-penalty.csv,penalty,1,empirical penalty
 result-4-02,changes,,11,output/results/result-4-02_sawtooth-model-size.csv,changes,1,minimum MSE
 result-4-03,changes,,27,output/results/result-4-02_sawtooth-model-size.csv,changes,2,minimum mean squared error
 result-4-06,changes,,11,output/results/result-4-06_sinusoid-count.csv,changes,1,minimum MSE
@@ -316,15 +316,10 @@ result-4-10,spikes,,13,output/results/result-4-10_spike-count.csv,spikes,2,refer
 result-4-10,spikes,,13,output/results/result-4-10_spike-count.csv,spikes,3,reference run
 result-4-10,spikes,,13,output/results/result-4-10_spike-count.csv,spikes,4,reference run
 result-4-11,threshold,,0.26,output/results/result-4-11_spike-threshold.csv,threshold,1,reference run
-result-4-11,source_count,,17,output/results/result-4-11_spike-threshold.csv,source_count,1,comparison with path column 120
 result-4-12,vr,,8.576821743525883,output/results/result-4-12_spike-distances.csv,vr,1,direct comparison on observation grid
-result-4-12,source_alignment,,8.523630731734745,output/results/result-4-12_spike-distances.csv,source_alignment,1,sensitivity check with one-bin shift
 result-4-13,vr,,4.561345607814965,output/results/result-4-12_spike-distances.csv,vr,2,direct comparison on observation grid
-result-4-13,source_alignment,,4.334891679287492,output/results/result-4-12_spike-distances.csv,source_alignment,2,sensitivity check with one-bin shift
 result-4-19,vr,,15.215327362093781,output/results/result-4-19_test-distances.csv,vr,1,direct comparison on observation grid
-result-4-19,source_alignment,,16.181421088077297,output/results/result-4-19_test-distances.csv,source_alignment,1,sensitivity check with one-bin shift
 result-4-20,vr,,16.57774022187375,output/results/result-4-19_test-distances.csv,vr,2,direct comparison on observation grid
-result-4-20,source_alignment,,18.969542697290628,output/results/result-4-19_test-distances.csv,source_alignment,2,sensitivity check with one-bin shift
 result-4-14,negative_jumps,,2,output/results/result-4-14_negative-spikes.csv,negative_jumps,1,reference run
 result-4-15,penalty,,1.2,output/results/result-4-15_graph-penalty.csv,penalty,1,reference run
 result-4-18,occupied_bins,,107,output/results/result-4-18_test-spikes.csv,occupied_bins,1,reference run

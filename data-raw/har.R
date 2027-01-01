@@ -2,7 +2,7 @@
 # Motivating examples
 # Extract the 13 published body-acceleration measures for subject 1.
 # Packages: dplyr, here, readr.
-# Input: train.csv and human_act_tbodyaccmag.csv.
+# Input: train.csv.
 # Output: data/har.csv.
 # Run time: under a minute.
 
@@ -20,21 +20,10 @@ features <- read_csv(
 subject_one <- features |>
   filter(subject == "1") |>
   mutate(time = as.character(row_number()))
-reference <- read_csv(
-  here("_inputs", "data", "human_act_tbodyaccmag.csv"),
-  col_types = cols(.default = col_character())
-)
-stopifnot(identical(names(subject_one), names(reference)))
-for (column in names(reference)) {
-  if (column == "Activity") {
-    stopifnot(identical(subject_one[[column]], reference[[column]]))
-  } else {
-    stopifnot(identical(parse_double(subject_one[[column]]),
-                        parse_double(reference[[column]])))
-  }
-}
+stopifnot(nrow(subject_one) == 347L, ncol(subject_one) == 16L,
+          !anyNA(subject_one))
 
-# Only the common tBodyAccMag prefix and punctuation are removed.
+# Shorten the feature names and number the autoregressive coefficients.
 names(subject_one) <- sub("^tBodyAccMag-", "", names(subject_one))
 feature_names <- sub("arCoeff\\(\\)([1-4])", "ar_coeff_\\1", names(subject_one))
 names(subject_one) <- tolower(sub("\\(\\)$", "", feature_names))

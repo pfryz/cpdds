@@ -46,7 +46,7 @@ fig <- ggplot(wbs, aes(n, rss / sigma_sq)) +
   labs(x = "N", y = "RSS") + theme_book(8, minor_grid = FALSE)
 save_plot(here("output", "figures", "fig-3-29_well-log-elbow.pdf"),
           fig, width = 3.6851, height = 2.4567)
-# The manuscript selects the elbow visually at eleven changes.
+# The elbow at eleven changes is selected by eye.
 chosen <- splits[[match(11L, optimal$n)]]
 wbs_chosen <- sort(head(path, length(chosen)))
 fit_plot <- well_log_plot(x, chosen)

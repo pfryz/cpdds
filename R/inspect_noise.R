@@ -73,8 +73,8 @@ noise_fits <- function() {
     d <- fit$changepoints
     tibble::tibble(tau = d[, 1], score = d[, 2], depth = d[, 3])
   }
-  # Keep the authors' order of random interval draws. New comparisons use
-  # the same intervals as the corresponding original call.
+  # Restore the random seed after the extra AR and heavy-tailed fits so
+  # that each pair of fits uses the same random intervals.
   fits <- list()
   fits$IID <- standard(data$IID, 8.2)
   fits$ar_known <- withr::with_preserve_seed(

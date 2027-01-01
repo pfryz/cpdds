@@ -15,7 +15,7 @@ spikefinder_csv <- function() {
     if (status != 0L || !identical(unname(tools::sha256sum(file)), sha256)) {
       stop("Could not verify the official Spikefinder file: ", url)
     }
-    # Keep the source decimal strings through to the reader's CSV.
+    # Read fluorescence as text to preserve the recorded precision.
     cell <- readr::cols_only(`12` = readr::col_character())
     readr::read_csv(file, col_types = cell, name_repair = "minimal")[[1]]
   }

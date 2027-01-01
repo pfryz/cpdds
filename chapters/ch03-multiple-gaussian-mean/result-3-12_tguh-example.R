@@ -1,7 +1,6 @@
 # result-3-12
 # Section 3.4.3, Tail-greedy unbalanced Haar.
-# Reconstruct the disjoint merges from the worked contrast ranking.
-# Reconstructed from the worked example or formula in the text.
+# Select disjoint merges in order of increasing contrast.
 # Packages: here, readr, tibble.
 # Input: ordered candidate boundaries in the hypothetical six-observation
 # example.

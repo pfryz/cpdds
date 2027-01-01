@@ -1,8 +1,8 @@
 # result-5-01
 # Section 5.2.4, Improvements and further results.
-# Reconstruct the pooled ranks and sample labels of the worked example.
+# Order the pooled observations and record their sample labels.
 # Packages: dplyr, here, readr, tibble.
-# Input: the six observations in the worked example (reconstructed).
+# Input: the six observations in the worked example.
 # Output: output/results/result-5-01_pooled-ranks.csv.
 # Run time: a second.
 

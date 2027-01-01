@@ -1,7 +1,6 @@
 # result-3-21
 # Section 3.7, Estimating the noise variance.
 # Evaluate the normal-consistency multiplier for the MAD.
-# Reconstructed from the worked example or formula in the text.
 # Packages: here, readr, tibble.
 # Input: standard normal distribution.
 # Output: output/results/result-3-21_normal-mad.csv.

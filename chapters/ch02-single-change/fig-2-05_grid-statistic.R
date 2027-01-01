@@ -38,7 +38,7 @@ left <- ggplot(example, aes(k, lr)) +
   geom_point(data = example[grid, ], colour = "red", size = 0.65) +
   labs(x = "t", y = expression(LR[t])) + theme_book(8, minor_grid = FALSE)
 
-# Reuse the authors' seed for each replication to isolate the grid change.
+# Compare both grids on the same sample in each replication.
 null_draw <- function(i) {
   x <- with_seed(i, rnorm(n))
   lr <- cusum_profile(x)^2

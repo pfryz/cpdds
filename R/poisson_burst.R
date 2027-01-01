@@ -12,7 +12,7 @@ burst_statistics <- function(y, rate, widths = 2^(0:7)) {
     tau <- unique(c(0L, focus::detector_candidates(detector)$tau))
     tau <- tau[tau < t]
     full <- burst_lr(sums[t + 1L] - sums[tau + 1L], (t - tau) * rate)
-    # The grid treats unavailable pre-stream counts as zero, as in the source.
+    # Treat counts before the start of the series as zero.
     start <- pmax(t - widths, 0)
     grid <- burst_lr(sums[t + 1L] - sums[start + 1L], widths * rate)
     tibble::tibble(time = t, focus = max(full), mosum = max(grid))

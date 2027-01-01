@@ -38,10 +38,10 @@ expensive calculation, move the cache named in the script out of
 `output/results/` and run that script again. Results can vary with the
 software and hardware, particularly elapsed times.
 
-The full run took eight minutes on the reference system. The manifest
+The full run took about eight minutes on the reference system. The manifest
 records elapsed minutes per script, including R startup.
 Items that share a script share its running time. The measurements use
-the supplied caches and an existing local copy of the calcium extract.
+the included caches and an existing local copy of the calcium extract.
 Data conversion times were measured separately. A first download or a
 new simulation will take longer.
 
@@ -51,7 +51,7 @@ The [plot helper](R/theme_book.R) saves each PDF directly using Cairo.
 Check that `capabilities("cairo")` returns `TRUE` in R. Redrawing a figure
 gives the same plot as in the book, although the letter spacing in the
 labels may differ slightly. The book PDFs have all fonts embedded.
-The build used Helvetica on macOS.
+The book figures use Helvetica.
 The font chosen by Cairo and the PDF encoding can depend on the system.
 The manifest gives the sizes passed to the graphics device in inches.
 Cairo writes whole PDF points (72 points per inch).
@@ -60,21 +60,11 @@ Line styles, symbols, widths and labels distinguish series in greyscale.
 For instance, circles mark every simulated shift for Page-CUSUM in
 Figures 8.3 to 8.6. Figures 2.6 and 7.1 use spaced symbols where marking
 every point would cause overlaps. Figure 7.2 labels the four curves directly.
-Dark outlines identify the edges of pale intervals. The contrast check
-compares foreground colours with white and the relevant tints, excluding
-background grids. The lowest ratio in the checked set was 3.17 to 1.
-
-The print revision retains the original data, seeds, results and page sizes.
-Two vertical ranges were widened to show every simulated shift. This
-reveals two pairs of values at the top of Figure 8.4 and three at the
-bottom of Figure 8.5. Figure 4.12 now takes its upper limit from the data.
-All 11,985 observations are in view. The ten above 10 lie between 98.96
-and 99.05 seconds, so some overlap at print size. All other panel ranges
-are unchanged.
+Dark outlines identify the edges of pale intervals.
 
 ## Reading the results
 
-The [reference table](tests/expected-results.csv) contains 468 numerical
+The [reference table](tests/expected-results.csv) contains 463 numerical
 checks covering 176 results. Each entry identifies an output, column and
 row. The tests allow for floating-point rounding and check timings against
 the replicates or for positive elapsed time. They also check the threshold
@@ -90,9 +80,9 @@ The `cited_value` column is reserved for results from other studies.
   In Figure 4.9 the L1 threshold of 0.26 gives a van Rossum distance of
   8.58. The [grid](output/results/fig-4-09_threshold-grid.csv) gives
   7.44 at 0.29, 0.30 and 0.31. The L0 distance is 4.56. The `vr` column
-  uses the observation grid. The `source_alignment` column records a
-  sensitivity check with a one-bin shift. Figure 4.12 fixes the geometric
-  jump threshold at 0.5 and selects the penalty on the training sample.
+  gives the distance on the observation grid. Figure 4.12 fixes the
+  geometric jump threshold at 0.5 and selects the penalty on the training
+  sample.
 - **Chapter 6.** A split at b lies between observations b and b + 1.
   The tolerance h uses a distance strictly less than h.
 - **Chapter 7.** The [Inspect fits](output/results/fig-7-07_inspect-fits.csv)

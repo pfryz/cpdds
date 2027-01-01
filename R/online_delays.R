@@ -51,7 +51,7 @@ online_delays <- function(name, change, estimated, eta, critical, cache) {
                      no_alarm = !is.finite(at))
     }) |> purrr::list_rbind()
   }) |> purrr::list_rbind()
-  # Keep non-detections at the end of follow-up as in the authors' experiment.
+  # If no alarm sounds, measure the delay to the end of follow-up.
   result <- dplyr::summarise(
     trials, add = mean(delay[delay > 0]), median = median(delay[delay > 0]),
     false_alarms = sum(delay <= 0), censored = sum(no_alarm),

@@ -26,7 +26,7 @@ null <- aggregate_cusums(normal_cusums(p), p0)
 critical <- apply(null, 2, quantile, 0.99)
 z <- normal_cusums(p, 100000)
 panel <- function(d, heterogeneous) {
-  # The source draws the direction after the final power replicate each time.
+  # Draw the direction immediately after the last simulated CUSUM vector.
   direction <- if (heterogeneous) {
     withr::with_seed(101000, {rnorm(p); rnorm(d)})
   } else {

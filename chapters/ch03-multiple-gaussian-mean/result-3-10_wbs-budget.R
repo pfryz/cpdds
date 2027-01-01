@@ -1,8 +1,7 @@
 # result-3-10
 # result-3-11
 # Section 3.4.2, Wild binary segmentation.
-# Reconstruct the reductions in interval budget from the stated examples.
-# Reconstructed from the worked example or formula in the text.
+# Calculate the reductions in the interval budget.
 # Packages: here, readr, tibble.
 # Input: interval budgets given in the text.
 # Output: output/results/result-3-10_wbs-budget.csv.

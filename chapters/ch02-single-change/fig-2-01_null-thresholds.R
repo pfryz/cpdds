@@ -4,7 +4,7 @@
 # Input: simulated independent Gaussian noise.
 # Outputs: output/figures/fig-2-01_null-thresholds.pdf and
 # output/results/fig-2-01_null-maxima.csv (50,000 maxima and locations).
-# Run time: about four minutes from scratch, seconds with the supplied CSV.
+# Run time: about four minutes from scratch, seconds with the cache.
 
 library(dplyr)
 library(ggplot2)
@@ -68,7 +68,7 @@ left <- ggplot(thresholds, aes(n, threshold, linetype = method,
   labs(x = "n", y = "Threshold") + theme_book(8, minor_grid = FALSE) +
   theme(legend.position = "none")
 
-# The authors used LR > 2 for the locations in this panel.
+# Show the split locations for samples with a maximum LR above 2.
 locations <- filter(draws, n == 10000, lr > 2)
 right <- ggplot(locations, aes(split / n, after_stat(density))) +
   geom_histogram(binwidth = 0.01, colour = "black", fill = "white",
