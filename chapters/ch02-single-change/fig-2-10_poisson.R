@@ -41,7 +41,7 @@ calibration <- vapply(seq_len(1000), function(i) {
   maxima(with_seed(i, rpois(1000, 0.1)))
 }, numeric(2))
 threshold <- apply(calibration, 1, quantile, 0.95)
-# The alternative follows directly after null replication 1,000 in the source.
+# Continue the random sequence from the last null simulation.
 alternative <- with_seed(1000, {
   invisible(rpois(1000, 0.1))
   vapply(seq_len(1000), function(i) {

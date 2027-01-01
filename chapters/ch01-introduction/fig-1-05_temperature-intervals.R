@@ -27,7 +27,7 @@ intervals <- fit$intervals |>
 boundaries <- intervals |>
   pivot_longer(c(start_year, end_year), values_to = "year")
 
-# Shade the intersections explicitly because the EPS must be opaque.
+# Use a distinct fill where two intervals overlap.
 overlap <- intervals |>
   transmute(start_year, end_year = lag(end_year)) |>
   filter(start_year <= end_year)

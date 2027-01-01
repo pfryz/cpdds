@@ -1,6 +1,6 @@
 # result-8-04
 # Section 8.3.3, Comparison of FOCuS, MOSUM and Page-CUSUM.
-# Reconstruct the mean number of candidate quadratics on a Gaussian stream.
+# Estimate the mean number of candidate quadratics on a Gaussian stream.
 # Packages: focus, here, readr, tibble.
 # Input: 100,000 seeded standard normal observations.
 # Output: output/results/result-8-04_quadratic-count.csv.

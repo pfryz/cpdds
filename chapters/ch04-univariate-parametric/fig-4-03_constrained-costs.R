@@ -20,7 +20,7 @@ x <- rnorm(100)
 q <- fpop_quadratics(x, 2 * log(length(x)))
 theta <- seq(-2, 1, length.out = 500)
 cost <- map_dbl(theta, function(b) min(q$a * (b - q$mu)^2 + q$cost))
-# The caption permits jumps equal to the 0.5 boundary.
+# Include jumps of exactly 0.5 in the constrained minimum.
 minimum_jump <- map_dbl(theta, function(b) min(cost[abs(theta - b) >= 0.5]))
 d <- tibble(theta, cost, increasing = cummin(cost), minimum_jump)
 base <- ggplot(d, aes(theta, cost)) + geom_line(linewidth = 0.8) +
