@@ -31,22 +31,9 @@ book_pdf <- function(filename, width, height, bg, ...) {
                        family = "Helvetica", symbolfamily = "Helvetica", ...)
 }
 
-# Draw to a temporary file so a failed export leaves the previous PDF intact.
-# Finish label spacing after Cairo has closed the device and embedded fonts.
 save_plot <- function(filename, plot, width, height) {
-  python <- Sys.which("python3")
-  if (!nzchar(python)) python <- Sys.which("python")
-  if (!nzchar(python)) stop("Set up Python as described in README.md.")
   folder <- dirname(filename)
   dir.create(folder, recursive = TRUE, showWarnings = FALSE)
-  raw <- tempfile(fileext = ".pdf")
-  final <- tempfile(tmpdir = folder, fileext = ".pdf")
-  on.exit(unlink(c(raw, final)))
-  ggplot2::ggsave(raw, plot, width = width, height = height, units = "in",
+  ggplot2::ggsave(filename, plot, width = width, height = height, units = "in",
                   device = book_pdf)
-  script <- here::here("tools", "finish-pdf.py")
-  status <- system2(python, shQuote(c(script, raw, final)))
-  if (status != 0L) stop("Could not finish the PDF. See README.md for setup.")
-  if (!file.rename(final, filename)) stop("Could not save ", filename)
-  invisible(filename)
 }
