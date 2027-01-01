@@ -38,7 +38,7 @@ score <- map_dbl(penalties, function(penalty) {
   vr_distance(truth, which(fit$states == "spike"), n)
 })
 penalty <- penalties[which.min(score)]
-# The supplied analysis fixes this jump threshold before the test fit.
+# Fix the jump threshold and choose the penalty on the training data.
 threshold <- 0.5
 path <- spike_path(train$fluorescence, TRUE)
 geo_score <- map_dbl(path$path_fits, function(fit) {
@@ -55,7 +55,7 @@ blue <- list(signal = geo$estimated_calcium,
 truth <- which(test$spike_count > 0)
 fig <- calcium_panel(test$fluorescence, truth, red, blue, ymax = NA_real_,
                      y_breaks = seq(0, max(test$fluorescence), by = 2.5)) +
-  # The fits would otherwise cover the observations above the old limit.
+  # Draw the highest observations on top so that the fits do not hide them.
   geom_point(data = \(d) dplyr::filter(d, fluorescence > 10),
              size = 0.25)
 save_plot(here("output", "figures", "fig-4-12_calcium-test.pdf"),
@@ -66,25 +66,11 @@ write_csv(counts, here("output", "results",
           "result-4-18_test-spikes.csv"))
 print(counts)
 estimates <- list(red$spikes, blue$spikes)
-# Also evaluate the stored choices in the authors' plotting script.
-old_lambda <- path$path_stats$lambda[97]
-old_geo <- estimate_spikes(test$fluorescence, gam = 0.986, lambda = old_lambda,
-                           constraint = TRUE, estimate_calcium = TRUE)
-old_mon <- gfpop(test$fluorescence, decay_graph(1.1), type = "mean")
-old_estimates <- list(which(old_mon$states == "spike"),
-                      which(diff(old_geo$estimated_calcium) > threshold) + 1L)
 comparison <- tibble(method = c("monotone", "geometric"),
                      penalty = c(penalty, lambda),
                      training_vr = c(min(score), min(geo_score)),
                      estimated_spikes = lengths(estimates),
-                     vr = map_dbl(estimates, ~ vr_distance(truth, .x, n)),
-                     source_alignment = map_dbl(estimates, function(s) {
-                       vr_distance(truth + 1L, s, n)
-                     }),
-                     source_penalty = c(1.1, old_lambda),
-                     source_vr = map_dbl(old_estimates, function(s) {
-                       vr_distance(truth + 1L, s, n)
-                     }))
+                     vr = map_dbl(estimates, ~ vr_distance(truth, .x, n)))
 write_csv(comparison, here("output", "results",
           "result-4-19_test-distances.csv"))
 print(comparison)

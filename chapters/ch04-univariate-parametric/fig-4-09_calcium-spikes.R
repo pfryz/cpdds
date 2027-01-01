@@ -36,7 +36,7 @@ d <- head(calcium_series(), 1000)
 y <- d$fluorescence
 truth <- which(d$spike_count > 0)
 n <- length(y)
-# Reconstructed illustration of the unit change in the smoothed L1 distance.
+# Compare adding a correct spike with adding an isolated false spike.
 before <- vr_distance(c(250, 500), 250, n)
 extra <- vr_distance(c(250, 500), c(250, 750), n)
 unit <- tibble(correct_spike = -before, isolated_spike = extra - before)
@@ -47,8 +47,8 @@ gamma <- 0.986
 baseline <- 0
 lasso <- calcium_lasso(y, gamma)
 jumps <- diff(lasso$beta)
-# The caption defines spikes by fluorescence increases. Use the largest
-# penalty that gives the reference count when several path entries qualify.
+# Count rises above the cutoff. If several penalties give the reference
+# number of spikes, use the largest one.
 fit_at_count <- function(cutoff) {
   counts <- colSums(jumps > cutoff)
   j <- which(counts == length(truth))[1]
@@ -73,13 +73,11 @@ counts <- tibble(method = c("Reference", "L1", "L1 threshold", "L0"),
 write_csv(counts, here("output", "results",
           "result-4-10_spike-count.csv"))
 print(counts)
-cutoff <- tibble(threshold, path_index = post$index, source_index = 120,
-                 source_count = sum(jumps[, 120] > threshold))
+cutoff <- tibble(threshold, path_index = post$index)
 write_csv(cutoff, here("output", "results",
           "result-4-11_spike-threshold.csv"))
 print(cutoff)
-# The source defines this threshold grid, then overwrites it before scoring.
-# Recheck the grid conditional on detecting the reference number of spikes.
+# Score only paths with the reference number of spikes at each cutoff.
 grid <- map(seq(0.2, 0.4, by = 0.01), function(h) {
   candidates <- which(colSums(jumps > h) == length(truth))
   vr <- map_dbl(candidates, function(j) {
@@ -92,10 +90,7 @@ write_csv(grid, here("output", "results", "fig-4-09_threshold-grid.csv"))
 print(grid)
 estimates <- list(post$spikes, l0$spikes)
 distances <- tibble(method = c("L1 threshold", "L0"),
-                    vr = map_dbl(estimates, ~ vr_distance(truth, .x, n)),
-                    source_alignment = map_dbl(estimates, function(s) {
-                      vr_distance(truth + 1L, s, n)
-                    }))
+                    vr = map_dbl(estimates, ~ vr_distance(truth, .x, n)))
 write_csv(distances, here("output", "results",
           "result-4-12_spike-distances.csv"))
 print(distances)
